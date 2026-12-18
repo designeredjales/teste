@@ -227,7 +227,8 @@ select:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 45%, 
 .alav-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .alav-top h3 { font-size: 15px; flex: 1 1 220px; min-width: 0; }
 .alav .num { font-family: var(--font-mono); color: var(--muted); font-size: 12px; min-width: 18px; }
-.alav .valor { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.alav .valor { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .alav .valor { white-space: nowrap; } }
 .alav p { max-width: 86ch; line-height: 1.5; }
 .alav ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
 .alav .quem { font-size: 12px; color: var(--muted); }
@@ -284,6 +285,39 @@ details.aliq > summary { cursor: pointer; display: flex; gap: 8px; align-items: 
 details.aliq > summary h2 { display: inline; }
 details.aliq[open] > summary { margin-bottom: 10px; }
 details.aliq .campos { margin-top: 10px; }
+.faixa-aviso { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; border: 1px solid color-mix(in srgb, var(--amber) 55%, var(--line)); background: color-mix(in srgb, var(--amber) 11%, var(--panel)); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; line-height: 1.5; }
+.faixa-aviso > div { flex: 1 1 320px; min-width: 0; }
+.faixa-aviso.off { border-color: var(--line); background: var(--panel-2); }
+.ck-res { display: flex; flex-direction: column; gap: var(--sp-5); }
+.ck-topo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ck-topo .rotulo { font-size: 13px; color: var(--muted); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+@media (max-width: 1180px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; background: var(--panel-2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .rot { font-size: 12px; font-weight: 600; color: var(--muted); }
+.tile b { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tile small { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.tile.principal { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); background: color-mix(in srgb, var(--green) 7%, var(--panel)); }
+.ck-res .resumo { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 92ch; }
+.ck-res .resumo p { line-height: 1.55; }
+.depende { font-size: 12.5px; color: var(--muted); }
+.depende b { color: var(--text); font-weight: 600; }
+.info.disp.ok { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.info.disp.off { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); }
+#abas a[data-off]::after { content: ' · indisponível'; font-weight: 400; color: var(--muted); }
+.tab-aliq { width: 100%; font-size: 12px; margin-top: 10px; }
+.tab-aliq th, .tab-aliq td { padding: 4px 0 4px 8px; }
+.tab-aliq th:first-child, .tab-aliq td:first-child { padding-left: 0; }
+.premissas-tab { width: 100%; font-size: 12.5px; }
+.premissas-tab td { white-space: normal; vertical-align: top; font-family: var(--font-sans); }
+.premissas-tab td.num { white-space: nowrap; font-family: var(--font-mono); }
+.base12 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
+@media (max-width: 720px) { .base12 { grid-template-columns: minmax(0, 1fr); } }
+.base12 ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.base12 li { line-height: 1.45; font-size: 13px; }
+.anexos h3 { font-size: 14px; margin: 14px 0 4px; }
+.fonte-link { color: var(--accent); }
 .relatorio { margin: 0; white-space: pre-wrap; font: 12.5px/1.55 var(--font-mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; overflow-x: auto; max-width: 100%; }
 </style>
 <style>html, body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
@@ -313,8 +347,8 @@ details.aliq .campos { margin-top: 10px; }
       <p>Para marcenarias e fábricas de móveis: em qual regime o mesmo projeto deixa mais lucro de 2026 a 2033, quanto ele custa para o cliente PF e para o cliente empresa e, no Simples, se vale recolher IBS e CBS por fora.</p>
     </div>
     <div class="chips">
-      <span class="etiqueta neutra md">LC 123 · LC 214 · LC 224</span>
-      <span class="etiqueta acao md">Motor conferido com as Calculadoras da Receita</span>
+      <span class="etiqueta neutra md">LC 123 · LC 214 · LC 224 · Res. SF 61/2026</span>
+      <span class="etiqueta alerta md">Simulação gerencial · não é parecer</span>
     </div>
   </header>
 
@@ -328,10 +362,12 @@ details.aliq .campos { margin-top: 10px; }
     <a href="#simples" data-aba="simples"><i class="dot sn"></i>Simples Nacional</a>
   </nav>
 
+  <div class="faixa-aviso" id="faixa" role="note"><div id="faixa-txt"></div><button type="button" class="ghost sm" id="faixa-btn"></button></div>
+
   <div class="layout">
     <aside class="lateral" aria-label="Premissas">
       <section class="card">
-        <header><h2>Empresa</h2><span class="etiqueta alerta">Exemplo</span></header>
+        <header><h2>Empresa</h2><span class="etiqueta alerta" id="et-empresa">Dados fictícios</span></header>
         <div class="campos">
           <div class="field full">
             <span class="rot" id="atual-rot">Regime atual</span>
@@ -355,6 +391,14 @@ details.aliq .campos { margin-top: 10px; }
             </div>
             <div class="info" id="das-info"></div>
           </div>
+          <div class="field full" data-abas="checkup assistente comparar simples">
+            <span class="rot" id="hbS1-rot">Simples · opção de janeiro a junho de 2027</span>
+            <div class="seg cheio" id="hbS1" role="group" aria-labelledby="hbS1-rot">
+              <button type="button" data-v="nao">Ficou no Simples puro</button>
+              <button type="button" data-v="sim">Optou pelo híbrido</button>
+            </div>
+            <div class="info" id="prazo-info"></div>
+          </div>
           <div class="field full" data-abas="checkup assistente comparar presumido real">
             <label for="tipo">Tipo de produto (regime regular)</label>
             <select id="tipo">
@@ -374,9 +418,9 @@ details.aliq .campos { margin-top: 10px; }
           </div>
           <div class="field full" data-abas="checkup assistente comparar presumido real"><small>ICMS na venda: a alíquota que sai na sua nota de venda de móveis (em SP e MG, a geral é 18%). INSS patronal: INSS, RAT e terceiros fora do Simples, em % do custo da mão de obra; se não souber, deixe 20%. No Simples (Anexos I e II), já está no DAS.</small></div>
           <div class="field full">
-            <label for="mix">Vendas para empresas (PJ)</label>
+            <label for="mix">Vendas para empresas que aproveitam o crédito</label>
             <div class="faixa"><input type="range" id="mix" min="0" max="100" step="5"><output id="mix-out" for="mix" class="mono">0%</output></div>
-            <small>Parte do faturamento com lojas, construtoras, escritórios, hotéis e clínicas do regime regular.</small>
+            <small>Conte só clientes PJ que podem tomar o crédito de IBS/CBS pelas regras da LC 214: empresa do regime regular (ou do Simples híbrido) que usa o móvel na própria atividade, como loja, escritório, hotel ou clínica. Cliente do Simples puro, MEI e compra para uso pessoal do sócio contam como venda PF.</small>
           </div>
         </div>
       </section>
@@ -457,25 +501,35 @@ details.aliq .campos { margin-top: 10px; }
       <section class="card">
         <details class="aliq">
           <summary><h2>Alíquotas da reforma</h2><span class="small muted" id="aliq-resumo"></span></summary>
-          <p class="small muted">Estimativa oficial usada nos exemplos da Calculadora da Receita: CBS de 8,8% e IBS de 17,7%, somando 26,5% a partir de 2033. Mude só quando o Senado fixar as alíquotas de referência.</p>
+          <div class="field full">
+            <span class="rot" id="cenario-rot">Premissas de alíquota</span>
+            <div class="seg cheio" id="cenario" role="group" aria-labelledby="cenario-rot">
+              <button type="button" data-v="atual">Lei + projeção</button>
+              <button type="button" data-v="antiga">Antiga (2024)</button>
+              <button type="button" data-v="manual">Personalizar</button>
+            </div>
+            <small id="cenario-info"></small>
+          </div>
           <div class="campos">
-            <div class="field" data-campo="cbs">
-              <label for="cbs">CBS cheia</label>
-              <div class="inp"><input id="cbs" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
+            <div class="field" data-campo="cbsProj">
+              <label for="cbsProj">CBS de referência, 2028 em diante</label>
+              <div class="inp"><input id="cbsProj" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
             </div>
             <div class="field" data-campo="ibsUf">
-              <label for="ibsUf">IBS estadual</label>
+              <label for="ibsUf">IBS estadual cheio</label>
               <div class="inp"><input id="ibsUf" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
             </div>
             <div class="field" data-campo="ibsMun">
-              <label for="ibsMun">IBS municipal</label>
+              <label for="ibsMun">IBS municipal cheio</label>
               <div class="inp"><input id="ibsMun" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
             </div>
             <div class="field">
-              <span class="rot">Total pleno</span>
-              <div class="inp"><input id="pleno" readonly tabindex="-1" aria-label="Alíquota plena total"><span class="un dir">%</span></div>
+              <span class="rot">Total cheio em 2033</span>
+              <div class="inp"><input id="pleno" readonly tabindex="-1" aria-label="Alíquota cheia total em 2033"><span class="un dir">%</span></div>
             </div>
           </div>
+          <table class="tab-aliq" id="tab-aliq"></table>
+          <small class="muted">Detalhes, fontes e datas em Premissas legais e estimativas, no fim da página.</small>
         </details>
       </section>
 
@@ -490,14 +544,14 @@ details.aliq .campos { margin-top: 10px; }
         </div>
       </section>
 
-      <button type="button" class="ghost" id="restaurar">Restaurar exemplo</button>
+      <button type="button" class="ghost" id="restaurar">Restaurar exemplo fictício</button>
     </aside>
 
     <main class="resultado">
       <div id="erro" class="aviso" hidden></div>
       <div id="vista-checkup" class="vista">
         <section class="card">
-          <header><h2>Check-up Reforma 2027</h2><span class="etiqueta alerta">Exemplo</span></header>
+          <header><h2>Check-up Reforma 2027</h2><span class="etiqueta alerta" id="et-checkup">Dados fictícios</span></header>
           <p class="small muted">A empresa e o projeto típico vêm da coluna ao lado. Responda as perguntas abaixo: as alavancas e o relatório se montam sozinhos.</p>
           <div class="campos q3">
             <div class="field"><label for="qEmpresa">Empresa</label><input type="text" id="qEmpresa" class="txt" autocomplete="off"></div>
@@ -530,12 +584,15 @@ details.aliq .campos { margin-top: 10px; }
             <div class="field" data-campo="qFrete"><label for="qFrete">Gasto mensal com frete de terceiros</label><div class="inp"><span class="un">R$</span><input id="qFrete" inputmode="decimal" autocomplete="off"></div></div>
           </div>
         </section>
-        <section class="card destaque">
-          <div>
-            <div class="rotulo">Economia potencial identificada</div>
-            <div class="big" id="ck-big">—</div>
-            <div class="small muted" id="ck-sub"></div>
+        <section class="card ck-res" aria-label="Resultado do Check-up">
+          <div class="ck-topo"><span class="rotulo">Resultado do Check-up · regras de 2027</span><span class="etiqueta alerta" id="ck-ficticio">Dados fictícios</span></div>
+          <div class="tiles">
+            <div class="tile principal"><span class="rot">Economia estimada em 2027</span><b id="ck-anual">—</b><small id="ck-anual-txt">Alavancas verdes com valor anual, na própria empresa.</small></div>
+            <div class="tile"><span class="rot">Impacto pontual</span><b id="ck-pontual">—</b><small>Acontece uma vez: crédito na compra de máquinas e tributo evitado na carteira de 2027.</small></div>
+            <div class="tile"><span class="rot">Crédito do cliente PJ</span><b id="ck-cred">—</b><small>Por ano, só de clientes que aproveitam o crédito. Fica com o cliente se o preço for igual para PF e PJ: é argumento de venda, não lucro seu.</small></div>
+            <div class="tile"><span class="rot">Em jogo, com parecer</span><b id="ck-jogo">—</b><small>Alavancas amarelas: dependem de prova, classificação fiscal ou parecer. Não entram na economia.</small></div>
           </div>
+          <div class="small muted" id="ck-sub"></div>
           <div class="resumo" id="ck-resumo"></div>
         </section>
         <section class="card">
@@ -552,6 +609,7 @@ details.aliq .campos { margin-top: 10px; }
         <section class="card">
           <header><h2>Assistente de teses</h2><span class="etiqueta acao">IA · usa o Claude de quem abre o app</span></header>
           <p class="small muted">Converse sobre a empresa e monte teses de elisão fiscal. O assistente lê os dados da coluna ao lado, as respostas do Check-up, a comparação de regimes e o que você contar aqui. Toda tese sai com semáforo de risco, conta aberta e quem precisa validar.</p>
+          <div class="info disp" id="assist-disp" aria-live="polite">Verificando se o assistente está disponível nesta abertura…</div>
           <div class="field"><label for="ctxExtra">O que o Check-up não captura</label><textarea id="ctxExtra" rows="4" placeholder="Ex.: galpão próprio no nome do sócio, duas CNCs e uma coladeira compradas em 2023, loja própria em outra cidade, filho entrando na sociedade, plano de abrir unidade no Nordeste."></textarea></div>
           <div class="atalhos" id="atalhos"></div>
         </section>
@@ -566,7 +624,7 @@ details.aliq .campos { margin-top: 10px; }
       <div id="vista-consulta" class="vista" hidden>
         <section class="card">
           <header><h2>Consulta de NCM e NBS</h2><span class="etiqueta neutra" id="cs-base">Base oficial da Receita</span></header>
-          <p class="small muted">Digite o código ou parte da descrição de um produto (NCM) ou de um serviço (NBS). A consulta mostra as classificações de IBS e CBS que valem para o código no ano escolhido, com redução, crédito do cliente e base legal. Os vínculos entre código e classificação foram conferidos com a Calculadora da Receita.</p>
+          <p class="small muted">Digite o código ou parte da descrição de um produto (NCM) ou de um serviço (NBS). A consulta mostra as classificações de IBS e CBS que valem para o código no ano escolhido, com redução, crédito do cliente e base legal. Os vínculos entre código e classificação vêm da base da Calculadora da Receita e foram testados contra ela. As alíquotas seguem as premissas da coluna ao lado: legais em 2026 e 2027, projeção do modelo em 2033.</p>
           <div class="busca">
             <div class="seg" id="cs-tipo" role="group" aria-label="Tipo de código"><button type="button" data-v="ncm">Produto (NCM)</button><button type="button" data-v="nbs">Serviço (NBS)</button></div>
             <input type="search" id="cs-q" class="txt" placeholder="Ex.: 9403.60.00, móveis de madeira, 1.1401.11.00, consultoria em gestão" aria-label="Código ou descrição">
@@ -605,7 +663,7 @@ details.aliq .campos { margin-top: 10px; }
         <div class="tabela"><table class="dre" id="dre"></table></div>
       </section>
       <section class="card">
-        <header><h2 id="tab-tit">Ano a ano</h2><span class="small muted">Alíquotas de 2027 em diante e partilha do Simples de 2029 em diante são estimativas</span></header>
+        <header><h2 id="tab-tit">Ano a ano</h2><span class="small muted">2026 e 2027: alíquotas legais. 2028: IBS legal e CBS projetada. 2029 em diante: projeção do modelo, não alíquota oficial</span></header>
         <div class="tabela"><table id="tab-anos"></table></div>
       </section>
       </div>
@@ -614,9 +672,46 @@ details.aliq .campos { margin-top: 10px; }
 
   <div class="anexos">
     <section class="card">
-      <header><h2>Conferência do motor</h2><span id="conf-status"></span></header>
-      <p class="small muted">IBS/CBS no regime regular: casos rodados na Calculadora de Tributos da Receita Federal (calculadora-rtc-regime-regular 1.7.2), com o mesmo arredondamento (base com 2 casas, alíquota efetiva com 4, valor com 2, empate para o par). Simples: linha real da Tabela de Alíquotas Efetivas do PGDAS (março/2027) usada nos testes da calculadora-rtc-simples-nacional 1.0.2. IRPJ e CSLL seguem as regras descritas nas premissas.</p>
+      <header><h2>Conferência matemática do motor</h2><span id="conf-status"></span></header>
+      <p class="small muted">Confere só a aritmética: base, alíquota efetiva, arredondamento (base com 2 casas, alíquota efetiva com 4, valor com 2, empate para o par) e partilha do DAS. Regime regular: casos rodados na Calculadora de Tributos da Receita Federal (calculadora-rtc-regime-regular 1.7.2) com as alíquotas de exemplo da própria calculadora, como CBS de 8,8%. Simples: linha da Tabela de Alíquotas Efetivas do PGDAS (março/2027) usada nos testes da calculadora-rtc-simples-nacional 1.0.2. <b>Passar nesta conferência não confirma nenhuma alíquota legal, projeção ou recomendação</b>: as premissas legais têm verificação própria, logo abaixo.</p>
       <div class="conf" id="conf"></div>
+    </section>
+    <section class="card" id="premissas-legais">
+      <header><h2>Premissas legais e estimativas</h2><span id="leg-status"></span></header>
+      <p class="small muted">Fontes consultadas em 18/12/2026. <b>Legal</b>: valor fixado em lei ou resolução para aquele ano. <b>Projeção</b> e <b>estimativa</b>: hipóteses do modelo, editáveis em Alíquotas da reforma, que podem mudar quando o Senado fixar as alíquotas de referência.</p>
+      <div class="tabela"><table class="premissas-tab" id="tab-premissas"></table></div>
+      <h3>O motor aplica essas regras?</h3>
+      <p class="small muted">Verifica se o motor reproduz as alíquotas e regras transcritas acima. Não confirma as projeções nem as recomendações.</p>
+      <div class="conf" id="conf-leg"></div>
+    </section>
+    <section class="card">
+      <header><h2>Base do IBS e da CBS · LC 214, art. 12</h2></header>
+      <p class="small muted">A base é o valor da operação: o valor integral cobrado pelo fornecedor, a qualquer título (§1º). Alíquota, imposto destacado e custo do cliente são coisas diferentes e aparecem em linhas separadas no resultado do projeto.</p>
+      <div class="base12">
+        <div><b>Entra na base (§1º)</b><ul>
+          <li>Preço dos móveis e dos serviços cobrados no contrato, como projeto e montagem.</li>
+          <li>Frete cobrado como parte da venda, quando a entrega é feita pela marcenaria ou por conta e ordem dela (inciso IV).</li>
+          <li>Acréscimos de ajuste do valor; juros, multas e encargos cobrados do cliente (incisos I e II).</li>
+          <li>Descontos concedidos sob condição, como o de pagamento em dia (inciso III).</li>
+          <li>Seguros, taxas e demais valores cobrados do cliente (inciso VI).</li>
+        </ul></div>
+        <div><b>Fica fora da base (§2º)</b><ul>
+          <li>O próprio IBS e a própria CBS, cobrados por fora (inciso I).</li>
+          <li>IPI (inciso II). No modelo, o IPI dos móveis é zero.</li>
+          <li>Descontos incondicionais, desde que estejam na nota e não dependam de evento posterior (inciso III e §3º).</li>
+          <li>Reembolsos e repasses feitos em nome de terceiros (inciso IV).</li>
+          <li>De 2026 a 2032: ICMS, ISS e PIS/Cofins incidentes na operação (inciso V).</li>
+          <li>Contribuição de iluminação pública (inciso VI).</li>
+        </ul></div>
+      </div>
+      <h3>Como o simulador aplica</h3>
+      <ul class="premissas">
+        <li><b>Base de cálculo:</b> receita da venda, sem o IBS/CBS por fora, menos ICMS e menos PIS/Cofins (este só em 2026; a partir de 2027 ele acaba). Frete, montagem e outros valores cobrados entram no preço do projeto. Desconto incondicional: informe o preço já com o desconto.</li>
+        <li><b>Alíquota nominal × efetiva:</b> a nominal é a do ano (CBS de 10,4% e IBS de 0,1% em 2027). A efetiva desconta reduções: no mobiliário médico, com 60% de redução, a CBS efetiva de 2027 é 4,16%, já com a redução de 0,1 ponto aplicada na mesma proporção (art. 347, §1º, I).</li>
+        <li><b>Imposto destacado:</b> base × alíquota efetiva, na nota. É o que o cliente paga além da receita da marcenaria.</li>
+        <li><b>Custo líquido do cliente:</b> valor do contrato menos o crédito que ele pode aproveitar. Cliente PF não tem crédito; cliente PJ só tem se cumprir as regras de crédito.</li>
+        <li><b>Simples híbrido:</b> o modelo usa o preço inteiro como base, sem descontar a parcela de ICMS que fica dentro do DAS. É uma premissa conservadora a confirmar com o contador.</li>
+      </ul>
     </section>
     <section class="card">
       <header><h2>Premissas do modelo</h2></header>
@@ -625,14 +720,14 @@ details.aliq .campos { margin-top: 10px; }
         <li><b>Preço de mercado × margem constante:</b> no preço de mercado, o cliente PF paga o mesmo contrato de 2026 e o cliente PJ tem o mesmo custo efetivo de 2026; compara-se o lucro. Na margem constante, cada regime ajusta o preço para manter a margem líquida; compara-se o custo do cliente.</li>
         <li><b>IRPJ e CSLL no Presumido:</b> presunção de 8% (IRPJ) e 12% (CSLL) da receita, que sobem para 8,8% e 13,2% sobre a parcela acima de R$ 5 milhões por ano (LC 224/2025; há divergência sobre o limite da CSLL e ações judiciais em curso). IRPJ de 15% mais adicional de 10% sobre a base acima de R$ 240 mil por ano; CSLL de 9%. Alíquota efetiva da empresa aplicada à receita do projeto, sem IBS/CBS por fora.</li>
         <li><b>IRPJ e CSLL no Real:</b> 15% + 9% sobre o lucro, mais adicional de 10% sobre o lucro anual acima de R$ 240 mil, estimado pela margem do projeto aplicada ao faturamento. Prejuízo não gera imposto nem crédito no modelo.</li>
-        <li><b>Simples Nacional:</b> o DAS já inclui IRPJ, CSLL e o INSS patronal (Anexos I e II). Alíquota efetiva pela tabela vigente da LC 123 (até R$ 3,6 milhões). Em 2027–2028 a CBS fica com 13,85% do DAS no Anexo II (15,33% no I) e o IBS com 0,15% (0,17%), conferido com o PGDAS de teste; de 2029 em diante, o IBS assume 10% a 100% da fatia do ICMS (estimativa). No híbrido, IBS/CBS por fora sobre o preço do produto e essas fatias saem do DAS; a opção tem prazo definido pelo Comitê Gestor do Simples.</li>
-        <li><b>Regime regular, IBS/CBS:</b> 2026 é ano de teste (0,9% + 0,1%, compensáveis com PIS/Cofins). A partir de 2027, CBS cheia e IBS de 0,05% + 0,05% até 2028; ICMS a 90%, 80%, 70% e 60% de 2029 a 2032 e extinto em 2033, com o IBS assumindo 10% a 100% da alíquota cheia. O padrão de 26,5% é a estimativa usada nos exemplos da Calculadora.</li>
+        <li><b>Simples Nacional:</b> o DAS já inclui IRPJ, CSLL e o INSS patronal (Anexos I e II). Alíquota efetiva pela tabela vigente da LC 123 (até R$ 3,6 milhões). Em 2027–2028 a CBS fica com 13,85% do DAS no Anexo II (15,33% no I) e o IBS com 0,15% (0,17%), conferido com o PGDAS de teste; de 2029 em diante, o IBS assume 10% a 100% da fatia do ICMS (estimativa). No híbrido, IBS/CBS por fora sobre o preço do produto e essas fatias saem do DAS. A opção é por semestre: para janeiro a junho de 2027 o prazo terminou em 30/10/2026; para julho a dezembro, a opção é em março de 2027 (CGSN). Em 2027 o simulador usa a opção informada no 1º semestre e compara Simples puro e híbrido só no 2º; o valor do ano é a média dos dois semestres, com projetos distribuídos igualmente.</li>
+        <li><b>Regime regular, IBS/CBS:</b> 2026 é ano de teste (CBS de 0,9% e IBS de 0,1%, compensáveis com PIS/Cofins). Em 2027, CBS de 10,4% (referência de 10,5% fixada pela Resolução do Senado nº 61/2026, menos 0,1 ponto pelo art. 347 da LC 214) e IBS de 0,05% estadual + 0,05% municipal (art. 344). Em 2028, o IBS segue em 0,05% + 0,05% e a CBS é projetada. De 2029 a 2032, ICMS a 90%, 80%, 70% e 60% e IBS a 10%, 20%, 30% e 40% da alíquota cheia projetada; ICMS extinto em 2033. Essa proporção é uma simplificação: a lei fixa as alíquotas do IBS desses anos pela receita a preservar (LC 214, arts. 361 a 364). A estimativa de 26,5% (8,8% + 17,7%) é de 2024 e só aparece no cenário de comparação histórica.</li>
         <li><b>Compras:</b> o fornecedor do regime regular mantém o preço sem tributos. O Presumido credita o ICMS; o Real, ICMS e PIS/Cofins; a partir de 2027 os dois creditam todo o IBS/CBS. O Simples puro não credita; o híbrido credita o IBS/CBS.</li>
-        <li><b>Cliente PJ:</b> empresa do regime regular comprando para uso próprio. Recupera o IBS/CBS destacado e, por hipótese, não credita ICMS. De fornecedor no Simples puro, credita só o IBS/CBS que está no DAS (LC 214, art. 47, §9º).</li>
-        <li><b>Fora do modelo:</b> desoneração da folha do setor moveleiro (em transição até 2028), IPI, frete, descontos, créditos sobre despesas gerais, compensação de prejuízos e distribuição de lucros.</li>
+        <li><b>Cliente PJ:</b> empresa do regime regular (ou do Simples híbrido) que compra para uso na própria atividade e pode aproveitar o crédito pelas regras da LC 214. Só esses clientes devem entrar em Vendas para empresas: cliente do Simples puro, MEI e compra para uso pessoal entram como PF. Por hipótese, o cliente não credita ICMS. De fornecedor no Simples puro, credita só o IBS/CBS que está no DAS (LC 214, art. 47, §9º).</li>
+        <li><b>Fora do modelo:</b> desoneração da folha do setor moveleiro (em transição até 2028), IPI (considerado zero), compensação de prejuízos e distribuição de lucros. Créditos sobre despesas gerais, frota e frete aparecem no Check-up, fora da comparação de regimes.</li>
       </ul>
     </section>
-    <p class="rodape">Simulação gerencial para decisão de regime, preço e canal. Não substitui o planejamento tributário nem a orientação do contador.</p>
+    <p class="rodape">Simulação gerencial para decisão de regime, preço e canal. Não substitui o planejamento tributário nem a orientação do contador. Esta página pode ser pública: não há garantia de confidencialidade para o que for digitado nela.</p>
   </div>
 </div>
 
@@ -662,14 +757,39 @@ const ENGINE = (() => {
 
   const ANOS = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
   const FRAC = { 2029: 0.1, 2030: 0.2, 2031: 0.3, 2032: 0.4, 2033: 1 };
-  const FASE_RR = { 2026: 'Ano de teste', 2027: 'CBS cheia', 2028: 'CBS cheia', 2029: 'IBS 10%', 2030: 'IBS 20%', 2031: 'IBS 30%', 2032: 'IBS 40%', 2033: 'Alíquota cheia' };
+  const FASE_RR = { 2026: 'Ano de teste', 2027: 'CBS em vigor', 2028: 'CBS em vigor', 2029: 'IBS 10%', 2030: 'IBS 20%', 2031: 'IBS 30%', 2032: 'IBS 40%', 2033: 'Alíquota cheia' };
   const FASE_SN = { 2026: 'Base', 2027: 'CBS no DAS', 2028: 'CBS no DAS', 2029: 'IBS 10%', 2030: 'IBS 20%', 2031: 'IBS 30%', 2032: 'IBS 40%', 2033: 'Pleno' };
   const fatorIcms = t => t <= 2028 ? 1 : (t >= 2033 ? 0 : 1 - FRAC[t]);
+  // Premissas de alíquota. Legal: 2026 (LC 214, arts. 343 e 346) e 2027 (Res. SF 61/2026 e LC 214, arts. 344 e 347).
+  // 2028: IBS legal (art. 344), CBS projetada. 2029 a 2033: projeção do modelo.
+  const CENARIOS = {
+    atual:  { cbs27: 10.5, cbsProj: 10.5, ibsUf: 8.85, ibsMun: 8.85 },
+    antiga: { cbs27: 8.8,  cbsProj: 8.8,  ibsUf: 8.85, ibsMun: 8.85 },
+  };
+  function premissas(inp) {
+    const c = inp.cenario === 'antiga' || inp.cenario === 'manual' ? inp.cenario : 'atual';
+    if (c === 'manual') return { cenario: c, cbs27: CENARIOS.atual.cbs27, cbsProj: inp.cbsProj, ibsUf: inp.ibsUf, ibsMun: inp.ibsMun };
+    return { cenario: c, ...CENARIOS[c] };
+  }
+  const RED_TRANSICAO = 0.1; // LC 214, art. 347: CBS reduzida em 0,1 ponto percentual em 2027 e 2028
+  function statusAno(t, cenario) {
+    if (t === 2026) return 'legal';
+    if (cenario === 'antiga') return 'antiga';
+    return t === 2027 ? 'legal' : t === 2028 ? 'parcial' : 'projecao';
+  }
   function regras(t, p) {
-    if (t === 2026) return { t, cbs: 0.9, ibsUf: 0.1, ibsMun: 0, icms: p.icms, pc: p.pc, cobrado: false };
-    if (t <= 2028) return { t, cbs: p.cbs, ibsUf: 0.05, ibsMun: 0.05, icms: p.icms, pc: 0, cobrado: true };
-    if (t <= 2032) { const f = FRAC[t]; return { t, cbs: p.cbs, ibsUf: rhe(p.ibsUf * f, 4), ibsMun: rhe(p.ibsMun * f, 4), icms: rhe(p.icms * (1 - f), 4), pc: 0, cobrado: true }; }
-    return { t, cbs: p.cbs, ibsUf: p.ibsUf, ibsMun: p.ibsMun, icms: 0, pc: 0, cobrado: true };
+    const status = statusAno(t, p.cenario);
+    if (t === 2026) return { t, status, cbs: 0.9, ibsUf: 0.1, ibsMun: 0, icms: p.icms, pc: p.pc, cobrado: false };
+    if (t <= 2028) return { t, status, cbs: rhe((t === 2027 ? p.cbs27 : p.cbsProj) - RED_TRANSICAO, 4), ibsUf: 0.05, ibsMun: 0.05, icms: p.icms, pc: 0, cobrado: true };
+    if (t <= 2032) { const f = FRAC[t]; return { t, status, cbs: p.cbsProj, ibsUf: rhe(p.ibsUf * f, 4), ibsMun: rhe(p.ibsMun * f, 4), icms: rhe(p.icms * (1 - f), 4), pc: 0, cobrado: true }; }
+    return { t, status, cbs: p.cbsProj, ibsUf: p.ibsUf, ibsMun: p.ibsMun, icms: 0, pc: 0, cobrado: true };
+  }
+  // Média de dois resultados por projeto (2027 no Simples: metade do ano em cada semestre).
+  function media(a, b) {
+    const o = {};
+    for (const k of Object.keys(b)) o[k] = typeof a[k] === 'number' && typeof b[k] === 'number' ? (a[k] + b[k]) / 2 : (k in a ? b[k] : undefined);
+    o.margem = o.P > 0 ? o.lucro / o.P : 0;
+    return o;
   }
   const kCheio = r => (rhe(r.cbs, 4) + rhe(r.ibsUf, 4) + rhe(r.ibsMun, 4)) / 100;
   function compras(inp, t, p) {
@@ -756,7 +876,7 @@ const ENGINE = (() => {
 
   function simularRR(inp, rg, V, F) {
     const tipo = TIPOS[inp.tipo] || TIPOS.movel, red = tipo.red, R = inp.rbt;
-    const p = { icms: inp.icms, pc: pcRegime(rg), cbs: inp.cbs, ibsUf: inp.ibsUf, ibsMun: inp.ibsMun };
+    const p = { icms: inp.icms, pc: pcRegime(rg), ...premissas(inp) };
     const ir = irpjCsllPresumido(R), tp = rg === 'presumido' ? ir.taxa : 0;
     const mEq = rg === 'real' ? margemPreReal(inp.m / 100, R) : inp.m / 100;
     const MO = moRR(inp);
@@ -798,7 +918,7 @@ const ENGINE = (() => {
     const d = das(inp.anexo, inp.rbt);
     if (!d) return { fora: true };
     const a = d.efetiva / 100, rt = inp.rt / 100, m = inp.m / 100, w = inp.mix / 100;
-    const p = { icms: 0, pc: 0, cbs: inp.cbs, ibsUf: inp.ibsUf, ibsMun: inp.ibsMun };
+    const p = { icms: 0, pc: 0, ...premissas(inp) };
     const anos = [];
     for (const t of ANOS) {
       const pt = partilha(d, t);
@@ -820,7 +940,7 @@ const ENGINE = (() => {
         const comissao = rhe(contrato * rt, 2);
         const lucro = rhe(P - vDas - comissao - (G - cred) - inp.mo - inp.outros - F, 2);
         const credito = credita ? trib.total : 0;
-        return { P, contrato, fora: trib.total, das: vDas, noDas: 0, comissao, insumos: G, credCompras: cred, lucro, margem: lucro / P, credito, custo: rhe(contrato - credito, 2), recolher: rhe(trib.total - cred, 2) };
+        return { P, contrato, fora: trib.total, trib, das: vDas, noDas: 0, comissao, insumos: G, credCompras: cred, lucro, margem: lucro / P, credito, custo: rhe(contrato - credito, 2), recolher: rhe(trib.total - cred, 2) };
       };
       let sn, hb = null;
       const c = (pC + pI) / 100;
@@ -840,11 +960,19 @@ const ENGINE = (() => {
         }
       }
       const bl = x => ({ lucro: w * x.pj.lucro + (1 - w) * x.pf.lucro, margem: w * x.pj.margem + (1 - w) * x.pf.margem, custo: w * x.pj.custo + (1 - w) * x.pf.custo });
-      const bSN = bl(sn), bHB = hb ? bl(hb) : null;
+      // 2027: o 1º semestre segue a opção já feita (prazo encerrado em 30/10/2026); só o 2º semestre muda entre os caminhos.
+      let snAno = sn, hbAno = hb, s1 = null;
+      if (t === 2027 && hb) {
+        s1 = inp.hbS1 === 'sim' ? 'hb' : 'sn';
+        const x1 = s1 === 'hb' ? hb : sn;
+        snAno = { pf: media(x1.pf, sn.pf), pj: media(x1.pj, sn.pj) };
+        hbAno = { pf: media(x1.pf, hb.pf), pj: media(x1.pj, hb.pj) };
+      }
+      const bSN = bl(snAno), bHB = hbAno ? bl(hbAno) : null;
       const vir = !hb ? null : inp.lente === 'mercado'
         ? virada(hb.pf.lucro - sn.pf.lucro, hb.pj.lucro - sn.pj.lucro)
         : virada(sn.pf.custo / hb.pf.custo - 1, sn.pj.custo / hb.pj.custo - 1);
-      anos.push({ t, fase: FASE_SN[t], G, cred, F, pt, pC, pI, k, sn, hb, bSN, bHB, vir });
+      anos.push({ t, fase: FASE_SN[t], r: rr, G, cred, F, pt, pC, pI, k, sn, hb, snAno, hbAno, s1, bSN, bHB, vir });
     }
     return { modo: 'sn', d, V, F, anos };
   }
@@ -864,8 +992,8 @@ const ENGINE = (() => {
         { id: 'real', x: real.anos[i] },
       ];
       if (!sn.fora) {
-        op.push({ id: 'sn', x: { pf: sn.anos[i].sn.pf, pj: sn.anos[i].sn.pj } });
-        if (sn.anos[i].hb) op.push({ id: 'hb', x: { pf: sn.anos[i].hb.pf, pj: sn.anos[i].hb.pj } });
+        op.push({ id: 'sn', x: sn.anos[i].snAno });
+        if (sn.anos[i].hbAno) op.push({ id: 'hb', x: sn.anos[i].hbAno });
       }
       for (const o of op) {
         o.pf = o.x.pf; o.pj = o.x.pj;
@@ -889,31 +1017,43 @@ const ENGINE = (() => {
     const R = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0, minimumFractionDigits: 0 });
     const P = v => (v * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
     const N = inp.rbt / sim.V, w = inp.mix / 100, i = inp.icms / 100;
-    const atualId = inp.atual === 'simples' ? 'sn' : inp.atual;
+    const atualId = inp.atual === 'simples' ? (inp.hbS1 === 'sim' ? 'hb' : 'sn') : inp.atual;
     const c27 = sim.comp[1], c33 = sim.comp[7];
     const at27 = c27.op.find(o => o.id === atualId) || c27.op[0];
     const best = c27.melhor, rec = best.id, best33 = c33.melhor, credita = rec !== 'sn';
-    const k27 = (inp.cbs + 0.1) / 100, k33 = (inp.cbs + inp.ibsUf + inp.ibsMun) / 100;
+    const prem = premissas(inp), r27 = regras(2027, { icms: 0, pc: 0, ...prem }), r33 = regras(2033, { icms: 0, pc: 0, ...prem });
+    const k27 = kCheio(r27), k33 = kCheio(r33);
     const L = [];
-    const add = o => L.push({ ganho: null, pontual: null, emJogo: null, passos: [], ...o });
+    const add = o => L.push({ ganho: null, pontual: null, emJogo: null, credCliente: null, passos: [], ...o });
 
-    // 1. Regime
-    const muda = rec !== atualId;
-    add({ id: 'regime', aplica: true, sem: 'verde', valida: 'Contador',
-      titulo: muda ? (rec === 'hb' ? 'Optar pelo Simples híbrido em 2027' : `Migrar para o ${NOMES[rec]} em 2027`) : `Manter o ${NOMES[rec]} em 2027`,
-      ganho: muda ? Math.max(0, (best.lucro - at27.lucro) * N) : 0,
-      porque: `Com ${inp.mix}% das vendas para empresas, o lucro líquido por projeto em 2027 é ${R(best.lucro)} no ${NOMES[rec]}` +
+    // 1. Regime. No Simples, 2027 tem o 1º semestre definido; a decisão aberta é a do 2º semestre (opção em março de 2027).
+    const muda = rec !== atualId, noSimples = inp.atual === 'simples', semestral = noSimples && (rec === 'hb' || rec === 'sn');
+    const c28 = sim.comp[2], hb28 = c28.op.find(o => o.id === 'hb'), sn28 = c28.op.find(o => o.id === 'sn');
+    const dif28 = hb28 && sn28 ? (hb28.lucro - sn28.lucro) * N : null;
+    const txtS1 = inp.hbS1 === 'sim' ? 'optou pelo híbrido' : 'ficou no Simples puro';
+    let titRegime;
+    if (!muda) titRegime = rec === 'hb' ? 'Manter o Simples híbrido no 2º semestre de 2027' : `Manter o ${NOMES[rec]} em 2027`;
+    else if (rec === 'hb') titRegime = 'Optar pelo Simples híbrido no 2º semestre de 2027';
+    else if (rec === 'sn' && atualId === 'hb') titRegime = 'Voltar ao Simples puro no 2º semestre de 2027';
+    else titRegime = `Migrar para o ${NOMES[rec]} em 2027`;
+    add({ id: 'regime', aplica: true, sem: 'verde', valida: 'Contador', titulo: titRegime,
+      ganho: muda ? Math.max(0, (best.lucro - at27.lucro) * N) : 0, periodo: semestral && muda ? 's2' : null,
+      porque: `Com ${inp.mix}% das vendas para empresas que aproveitam o crédito, o lucro líquido médio por projeto em 2027 é ${R(best.lucro)} no ${NOMES[rec]}` +
         (muda ? `, contra ${R(at27.lucro)} no ${NOMES[atualId]}.` : ', o melhor entre os caminhos comparados.') +
+        (semestral ? ` O 1º semestre de 2027 já está definido (prazo de opção encerrado em 30/10/2026; a empresa ${txtS1}), então a comparação vale só para julho a dezembro, com opção em março de 2027.` +
+          (dif28 != null && Math.abs(dif28) >= 1 ? ` Em 2028, com opção nos dois semestres, o híbrido ${dif28 > 0 ? 'renderia' : 'perderia'} cerca de ${R(Math.abs(dif28))} por ano contra o Simples puro (projeção).` : '') : '') +
+        (noSimples && !semestral ? ' Sair do Simples para valer em 2027 depende de comunicar a exclusão no prazo de janeiro.' : '') +
         (best33.id !== rec ? ` Em 2033 o melhor passa a ser o ${NOMES[best33.id]}: a escolha precisa ser revista todo ano.` : ''),
-      passos: !muda ? ['Revisar a decisão todo ano com o simulador', 'Acompanhar o faturamento e a parte das vendas para empresas']
-        : rec === 'hb' ? ['Confirmar com o contador o prazo de opção pelo regime regular do IBS e da CBS', 'Ajustar a NF-e (IBS/CBS destacados) e a tabela de preços', 'Rever o caixa: IBS/CBS por fora e créditos nas compras']
-        : ['Planejar a mudança com o contador: a escolha do regime vale para o ano todo', 'Preparar folha (INSS patronal fora do DAS), escrituração e emissão de notas', 'Rever preços e contratos para o novo regime'] });
+      passos: !muda ? ['Revisar a decisão a cada semestre com o simulador', 'Acompanhar o faturamento e a parte das vendas para empresas que aproveitam crédito']
+        : rec === 'hb' ? ['Fazer a opção pelo regime regular do IBS e da CBS para julho a dezembro de 2027 no prazo do CGSN (março de 2027), confirmando com o contador', 'Ajustar a NF-e (IBS/CBS destacados) e a tabela de preços', 'Rever o caixa: IBS/CBS por fora e créditos nas compras']
+        : rec === 'sn' ? ['Não renovar a opção pelo híbrido para julho a dezembro de 2027 (prazo em março de 2027), confirmando com o contador', 'Voltar a tabela de preços ao Simples puro']
+        : [noSimples ? 'Confirmar com o contador o prazo de janeiro para a saída do Simples valer em 2027' : 'Planejar a mudança com o contador: a escolha do regime vale para o ano todo', 'Preparar folha (INSS patronal fora do DAS), escrituração e emissão de notas', 'Rever preços e contratos para o novo regime'] });
 
     // 2. Canal e preço
     const rOp = c27.op.find(o => o.id === rec), cred = rOp.pj.credito;
     if (w > 0 && cred > 1) add({ id: 'canal', aplica: true, sem: 'verde', valida: 'Gestão comercial', titulo: 'Tabela de preço por canal (PF × PJ)',
-      emJogo: cred * N * w,
-      porque: `No ${NOMES[rec]}, o cliente empresa recupera ${R(cred)} de IBS/CBS por projeto em 2027. A comparação de regimes supõe que esse valor vira preço; com o mesmo preço para PF e PJ, ele fica todo com o cliente.`,
+      credCliente: cred * N * w,
+      porque: `No ${NOMES[rec]}, o cliente empresa recupera em média ${R(cred)} de IBS/CBS por projeto em 2027. Isso vale só para quem aproveita o crédito: empresa do regime regular (ou do Simples híbrido) que usa o móvel na atividade. A comparação de regimes supõe que esse valor vira preço; com o mesmo preço para PF e PJ, ele fica todo com o cliente. Não é lucro da marcenaria: é argumento de venda.`,
       passos: ['Ter tabela de preço separada para PF e PJ', 'Mostrar ao cliente empresa o custo efetivo depois do crédito', 'Treinar o comercial para usar o crédito como argumento'] });
     else add({ id: 'canal', aplica: false, titulo: 'Tabela de preço por canal (PF × PJ)', motivo: w === 0 ? 'não há vendas para empresas' : 'no caminho recomendado, o crédito do cliente PJ é pequeno' });
 
@@ -1086,7 +1226,7 @@ const ENGINE = (() => {
     if (inp.qBens > 0) {
       if (rec === 'real') {
         const aluguel = inp.qBens * 0.012 * 12, gLoc = aluguel * (0.34 - 0.32 * 0.34);
-        add({ id: 'locadora', aplica: true, sem: 'amarelo', valida: 'Advogado e contador', titulo: tLoc, rotulo: `estimativa: ${R(gLoc)} por ano`,
+        add({ id: 'locadora', aplica: true, sem: 'amarelo', valida: 'Advogado e contador', titulo: tLoc, emJogo: gLoc,
           porque: `Com a fábrica no Lucro Real, os ${R(inp.qBens)} em frota e máquinas podem ficar numa empresa locadora que aluga para a operação. O aluguel reduz o lucro tributado a cerca de 34% na fábrica, e a locadora no Presumido paga IRPJ e CSLL sobre uma base presumida de 32% do aluguel. Com aluguel de mercado de 1,2% ao mês (premissa), a diferença fica perto de ${R(gLoc)} por ano. O IBS/CBS sobre o aluguel se anula: débito na locadora, crédito na fábrica. É planejamento com risco de interpretação: a Receita questiona quando o aluguel foge do mercado ou a locadora não tem estrutura própria.`,
           passos: ['Laudo de aluguel a preço de mercado', 'Locadora com contrato, contabilidade e gestão próprias', 'Calcular o custo de transferir os bens antes de montar a estrutura'] });
       } else add({ id: 'locadora', aplica: true, sem: 'amarelo', valida: 'Advogado e contador', titulo: tLoc, rotulo: 'ganho patrimonial, não tributário',
@@ -1112,17 +1252,47 @@ const ENGINE = (() => {
       passos: ['Confirmar com o contador o crédito na contratação de autônomo', 'Cotar transportadoras do regime regular'] });
     else add({ id: 'frete', aplica: false, titulo: tFrete, motivo: inp.qEntrega === 'propria' ? 'entrega com frota própria (veja a alavanca da frota)' : 'gasto com frete de terceiros não informado' });
 
+    // Em 2027, quando o híbrido só começa em julho, os créditos do regime valem metade do ano.
+    const fAno = rec === 'hb' && atualId !== 'hb' && noSimples ? 0.5 : 1;
+    const DEPENDE = {
+      regime: 'opção no prazo e confirmação do contador',
+      nicho: 'classificação fiscal correta (NCM e cClassTrib) e prova do uso médico ou de acessibilidade',
+      despesas: 'nota com IBS/CBS destacados e despesa ligada à atividade',
+      frota: 'prova do uso dos veículos na atividade (quilometragem, rotas, notas de entrega)',
+      frete: 'documento de transporte com IBS/CBS destacados e regime da transportadora',
+      maq: 'nota com IBS/CBS destacados e máquina usada na produção',
+      contrato: 'cláusula redigida ou revisada por advogado e aceita pelo cliente',
+      montagem: 'prova da autonomia real dos montadores (checklist abaixo)',
+      rat: 'contestação do FAP no prazo e prova da prevenção',
+      forn: 'nota do fornecedor com IBS/CBS destacados',
+    };
+    for (const x of L) {
+      if (!x.aplica) continue;
+      if (DEPENDE[x.id] && x.sem !== 'vermelho') x.depende = DEPENDE[x.id];
+      // Valor só descritivo (potencial ou condicional): não entra em nenhum total, e a tela diz isso.
+      if (x.rotulo && /R\$/.test(x.rotulo) && x.sem !== 'vermelho') x.rotulo += ' · fora do total';
+      if (fAno < 1 && x.id === 'maq' && x.sem === 'verde') x.porque += ' No Simples, o crédito só vale para máquinas compradas a partir de julho de 2027, com o híbrido já em vigor.';
+      if (fAno < 1 && x.sem === 'verde' && ['nicho', 'forn', 'despesas', 'frota', 'frete', 'contrato'].includes(x.id)) {
+        const k = x.ganho > 0 ? 'ganho' : x.pontual > 0 ? 'pontual' : null;
+        if (k) { const cheio = x[k]; x[k] = cheio * fAno; x.periodo = 's2'; x.porque += ` Em 2027 o híbrido só vale de julho a dezembro, então o valor considera metade do ano${x.id === 'contrato' ? ', com entregas distribuídas igualmente' : ''}; no ano todo seria cerca de ${R(cheio)}.`; }
+      }
+    }
+    // Cada valor é arredondado para reais inteiros, como aparece na tela; os totais somam os valores exibidos.
+    for (const x of L) for (const k of ['ganho', 'pontual', 'credCliente', 'emJogo']) if (typeof x[k] === 'number') x[k] = Math.round(x[k]);
     const ordem = { verde: 0, amarelo: 1, vermelho: 2 };
     const peso = x => x.ganho || x.pontual || 0;
     const ap = L.filter(x => x.aplica).sort((a, b) => ((b.id === 'regime') - (a.id === 'regime')) || (ordem[a.sem] - ordem[b.sem]) || (peso(b) - peso(a)));
     const na = L.filter(x => !x.aplica);
-    const total = ap.filter(x => x.sem === 'verde' && x.ganho > 0).reduce((s, x) => s + x.ganho, 0);
-    const pontual = ap.reduce((s, x) => s + (x.pontual > 0 ? x.pontual : 0), 0);
+    const soma = (filtro, k) => ap.filter(filtro).reduce((s, x) => s + (x[k] > 0 ? x[k] : 0), 0);
+    const total = soma(x => x.sem === 'verde', 'ganho');
+    const pontual = soma(x => x.sem !== 'vermelho', 'pontual');
+    const credCliente = soma(() => true, 'credCliente');
+    const emJogo = soma(x => x.sem === 'amarelo', 'emJogo');
     const cont = { verde: ap.filter(x => x.sem === 'verde').length, amarelo: ap.filter(x => x.sem === 'amarelo').length, vermelho: ap.filter(x => x.sem === 'vermelho').length };
-    return { sim, N, rec, atualId, best, at27, best33, muda, ap, na, total, pontual, cont, NOMES };
+    return { sim, N, rec, atualId, best, at27, best33, muda, semestral, dif28, fAno, ap, na, total, pontual, credCliente, emJogo, cont, prem, r27, r33, NOMES };
   }
 
-  return { rhe, ibscbs, regras, das, partilha, virada, irpjCsllPresumido, taxaReal, margemPreReal, precoMercado, simular, checkup, TIPOS, ANOS, FASE_RR, FASE_SN, ANEXOS };
+  return { rhe, ibscbs, regras, premissas, statusAno, kCheio, media, CENARIOS, RED_TRANSICAO, FRAC, das, partilha, virada, irpjCsllPresumido, taxaReal, margemPreReal, precoMercado, simular, checkup, TIPOS, ANOS, FASE_RR, FASE_SN, ANEXOS };
 })();
 // ENGINE END
 // CONSULTA START
@@ -1164,7 +1334,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
 <script>
 (() => {
   if (typeof document === 'undefined') return;
-  const { rhe, ibscbs, das, partilha, simular, irpjCsllPresumido, TIPOS, ANOS, FASE_RR, FASE_SN } = ENGINE;
+  const { rhe, ibscbs, das, partilha, simular, irpjCsllPresumido, regras, premissas, TIPOS, ANOS, FASE_RR, FASE_SN } = ENGINE;
   const ABAS = ['checkup', 'assistente', 'consulta', 'comparar', 'presumido', 'real', 'simples'];
   const NOME = { presumido: 'Lucro Presumido', real: 'Lucro Real', sn: 'Simples puro', hb: 'Simples híbrido', simples: 'Simples Nacional' };
   const COR = { presumido: '--pres', real: '--real', sn: '--sn', hb: '--hb' };
@@ -1172,8 +1342,8 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   const PADRAO = {
     atual: 'simples', anexo: 'II', rbt: 2400000, tipo: 'movel', icms: 18, enc: 20, mix: 70,
     ins: 30000, mo: 16000, outros: 4000, rt: 8, fix: 12, m: 12,
-    icmsF: 18, pcF: 9.25, cbs: 8.8, ibsUf: 8.85, ibsMun: 8.85, lente: 'mercado', ano: 2027,
-    qEmpresa: 'Marcenaria Exemplo', qUf: 'SP', qResp: '', qClin: 10, qAcess: 0, qFornSN: 20, qCarteira: 150000, qMaq: 120000, qRetirada: 30000,
+    icmsF: 18, pcF: 9.25, cenario: 'atual', cbsProj: 10.5, ibsUf: 8.85, ibsMun: 8.85, hbS1: 'nao', webinar: true, lente: 'mercado', ano: 2027,
+    qEmpresa: 'Marcenaria Fictícia (exemplo)', qUf: 'SP', qResp: 'Demonstração', qClin: 10, qAcess: 0, qFornSN: 20, qCarteira: 150000, qMaq: 120000, qRetirada: 30000,
     qCprb: 'naosei', qImovel: 'socio', qSeparar: 'nao',
     qFolha: 36000, qRat: '3', qFap: 1, qDespPJ: 15000, qMontagem: 'mei', qPejot: 'avaliando',
     qVeicOp: 3, qGastoFrota: 6000, qVeicSocio: 2, qBens: 800000, qEntrega: 'propria', qFrete: 0, qTurnos: '1', qMontAut: 'sim', ctxExtra: '', fornPerfil: 'grande',
@@ -1182,13 +1352,13 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     rbt: { tipo: 'brl', max: 1e10 }, icms: { tipo: 'pct', max: 40 }, enc: { tipo: 'pct', max: 60 },
     ins: { tipo: 'brl', max: 1e9 }, mo: { tipo: 'brl', max: 1e9 }, outros: { tipo: 'brl', max: 1e9 },
     rt: { tipo: 'pct', max: 60 }, fix: { tipo: 'pct', max: 80 }, m: { tipo: 'pct', max: 80 },
-    icmsF: { tipo: 'pct', max: 40 }, pcF: { tipo: 'pct', max: 20 }, cbs: { tipo: 'pct', max: 30 }, ibsUf: { tipo: 'pct', max: 30 }, ibsMun: { tipo: 'pct', max: 30 },
+    icmsF: { tipo: 'pct', max: 40 }, pcF: { tipo: 'pct', max: 20 }, cbsProj: { tipo: 'pct', min: 0.1, max: 30 }, ibsUf: { tipo: 'pct', max: 30 }, ibsMun: { tipo: 'pct', max: 30 },
     qClin: { tipo: 'pct', max: 100 }, qAcess: { tipo: 'pct', max: 100 }, qFornSN: { tipo: 'pct', max: 100 },
     qCarteira: { tipo: 'brl', max: 1e10 }, qMaq: { tipo: 'brl', max: 1e10 }, qRetirada: { tipo: 'brl', max: 1e9 },
     qFolha: { tipo: 'brl', max: 1e9 }, qFap: { tipo: 'pct', min: 0.5, max: 2 }, qDespPJ: { tipo: 'brl', max: 1e9 },
     qVeicOp: { tipo: 'pct', max: 1000 }, qGastoFrota: { tipo: 'brl', max: 1e9 }, qVeicSocio: { tipo: 'pct', max: 100 }, qBens: { tipo: 'brl', max: 1e10 }, qFrete: { tipo: 'brl', max: 1e9 },
   };
-  const CHAVE = 'diametro-app-tributario-v2';
+  const CHAVE = 'diametro-app-tributario-v3';
   let est = { ...PADRAO };
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null');
@@ -1264,7 +1434,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   const segmentado = (id, chave, conv = v => v) => $(id).addEventListener('click', e => {
     const b = e.target.closest('button[data-v]'); if (!b) return; est[chave] = conv(b.dataset.v); atualizar();
   });
-  segmentado('atual', 'atual'); segmentado('anexo', 'anexo'); segmentado('lente', 'lente'); segmentado('qCprb', 'qCprb');
+  segmentado('atual', 'atual'); segmentado('anexo', 'anexo'); segmentado('lente', 'lente'); segmentado('qCprb', 'qCprb'); segmentado('cenario', 'cenario'); segmentado('hbS1', 'hbS1');
   const TXT = ['qEmpresa', 'qResp'], SEL = ['qUf', 'qImovel', 'qSeparar', 'qRat', 'qMontagem', 'qPejot', 'qEntrega', 'qTurnos', 'qMontAut'];
   const preencherQ = () => { TXT.forEach(id => { $(id).value = est[id]; }); SEL.forEach(id => { $(id).value = est[id]; }); };
   TXT.forEach(id => $(id).addEventListener('input', e => { est[id] = e.target.value.slice(0, 80); atualizar(); }));
@@ -1273,11 +1443,13 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   $('ano').innerHTML = ANOS.map(a => `<button type="button" data-v="${a}">${a}</button>`).join('');
   segmentado('ano', 'ano', Number);
   const marcar = (id, v) => $(id).querySelectorAll('button[data-v]').forEach(b => { const on = String(b.dataset.v) === String(v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  $('restaurar').addEventListener('click', () => {
+  function carregarExemplo() {
     est = { ...PADRAO };
     for (const [id, cfg] of Object.entries(NUM)) { $(id).value = numFmt(est[id], cfg.tipo); const c = $(id).closest('.field'); c.classList.remove('erro'); const mm = c.querySelector('.msg'); if (mm) mm.remove(); }
     $('tipo').value = est.tipo; $('mix').value = est.mix; preencherQ(); $('ctxExtra').value = est.ctxExtra; $('fornPerfil').value = est.fornPerfil; atualizar();
-  });
+  }
+  $('restaurar').addEventListener('click', carregarExemplo);
+  $('faixa-btn').addEventListener('click', () => { if (est.webinar) { est.webinar = false; atualizar(); } else carregarExemplo(); });
   const setAno = a => { est.ano = a; atualizar(); };
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ABAS.includes(h)) { aba = h; atualizar(); } });
 
@@ -1359,17 +1531,59 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       : mg + 0.0005 < meta ? `<span class="etiqueta alerta">abaixo de ${t}</span>`
       : mg > meta + 0.0005 ? `<span class="etiqueta ok">acima de ${t}</span>` : `<span class="etiqueta ok">na meta de ${t}</span>`; };
 
+  const STATUS_ET = st => st === 'legal' ? '<span class="etiqueta ok">legal</span>'
+    : st === 'antiga' ? '<span class="etiqueta perigo">estimativa antiga</span>'
+    : st === 'conferir' ? '<span class="etiqueta neutra">a confirmar</span>'
+    : `<span class="etiqueta alerta">${st === 'parcial' ? 'CBS projetada' : st === 'estimativa' ? 'estimativa do modelo' : 'projeção'}</span>`;
+  const STATUS_FRASE = (st, t) => `${STATUS_ET(st)} As alíquotas de ${t} são ${st === 'antiga' ? 'a estimativa antiga de 2024, usada só para comparação' : st === 'parcial' ? 'parcialmente projetadas: o IBS é legal, a CBS é projeção do modelo' : 'projeção do modelo, não alíquotas oficiais'}.`;
+  const CEN_NOME = { atual: 'lei atual + projeção do modelo', antiga: 'estimativa antiga de 2024 (8,8% + 17,7% = 26,5%), só para comparação', manual: 'personalizadas a partir de 2028' };
+  const CEN_INFO = {
+    atual: '2026 e 2027 seguem a lei: CBS de referência de 10,5% para 2027 (Resolução do Senado nº 61/2026), aplicada com redução de 0,1 ponto (10,4%), e IBS de 0,05% + 0,05%. De 2028 em diante, projeção do modelo: a CBS repete 10,5% e o IBS cheio usa 17,7% (estimativa do Ministério da Fazenda de 2024), até o Senado fixar as alíquotas.',
+    antiga: 'Estimativa de abril de 2024 (CBS 8,8% + IBS 17,7% = 26,5%), anterior à resolução do Senado. Use só para comparar com o que se projetava antes: em 2027 ela não é a alíquota legal.',
+    manual: '2026 e 2027 seguem a lei. Informe a CBS de referência de 2028 em diante e o IBS cheio; de 2029 a 2032 o IBS entra com 10%, 20%, 30% e 40% dessa alíquota.',
+  };
+  const regrasAno = t => regras(t, { icms: 0, pc: 0, ...premissas(est) });
+  const totalAno = r => rhe(r.cbs + r.ibsUf + r.ibsMun, 4);
+  const faseG = F => Object.fromEntries(ANOS.map(t => { const st = regrasAno(t).status; return [t, F[t] + (st === 'legal' ? '' : st === 'antiga' ? ' · estimativa antiga' : ' · projeção')]; }));
+  const s1Txt = () => est.hbS1 === 'sim' ? 'híbrido' : 'Simples puro';
+  function prazoHibrido() {
+    const d = new Date(), h = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return {
+      s1: h > '2026-10-30' ? 'encerrado em 30/10/2026' : 'aberto até 30/10/2026',
+      s2: h < '2027-03-01' ? 'em março de 2027 (ainda não aberta)' : h <= '2027-03-31' ? 'aberta em março de 2027' : 'encerrada em março de 2027',
+    };
+  }
+  const linhasBase = L => L('Base de cálculo do IBS/CBS (art. 12)', x => x.trib ? brl(x.trib.vBC) : '—', 'sub') +
+    L('Alíquota nominal · efetiva', x => x.trib ? `${pp(rhe(x.trib.cbs.pAliq + x.trib.uf.pAliq + x.trib.mun.pAliq, 4))} · ${pp(rhe(x.trib.cbs.pEf + x.trib.uf.pEf + x.trib.mun.pEf, 4))}` : (x.noDas ? 'dentro do DAS' : '—'), 'sub') +
+    L('IBS/CBS destacado na nota', x => x.trib ? brl(x.trib.total) : (x.noDas ? `${brl(x.noDas)} no DAS` : '—'), 'sub') +
+    L('Crédito de IBS/CBS do cliente', x => brl(x.credito), 'sub') + L('Custo líquido do cliente após o crédito', x => brl(x.custo), 'sub');
+
   let ultimo = null;
   function atualizar() {
     salvar();
     const merc = est.lente === 'mercado';
     document.querySelectorAll('#abas a').forEach(a => { const on = a.dataset.aba === aba; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    marcar('atual', est.atual); marcar('anexo', est.anexo); marcar('lente', est.lente); marcar('ano', est.ano); marcar('qCprb', est.qCprb);
+    marcar('atual', est.atual); marcar('anexo', est.anexo); marcar('lente', est.lente); marcar('ano', est.ano); marcar('qCprb', est.qCprb); marcar('cenario', est.cenario); marcar('hbS1', est.hbS1);
     $('vista-checkup').hidden = aba !== 'checkup'; $('vista-assist').hidden = aba !== 'assistente'; $('vista-consulta').hidden = aba !== 'consulta'; $('vista-sim').hidden = ['checkup', 'assistente', 'consulta'].includes(aba);
     document.querySelectorAll('[data-abas]').forEach(e => { e.hidden = !e.dataset.abas.split(' ').includes(aba); });
     $('mix-out').textContent = est.mix + '%';
-    $('pleno').value = numFmt(rhe(est.cbs + est.ibsUf + est.ibsMun, 4), 'pct');
-    $('aliq-resumo').textContent = `CBS ${numFmt(est.cbs, 'pct')}% + IBS ${numFmt(rhe(est.ibsUf + est.ibsMun, 4), 'pct')}% = ${numFmt(rhe(est.cbs + est.ibsUf + est.ibsMun, 4), 'pct')}%`;
+    const prem = premissas(est), r27 = regrasAno(2027), r33 = regrasAno(2033), antiga = prem.cenario === 'antiga';
+    $('pleno').value = numFmt(totalAno(r33), 'pct');
+    $('aliq-resumo').textContent = `2027: ${pp(totalAno(r27), 1)} (${antiga ? 'estimativa antiga' : 'legal'}) · 2033: ${pp(totalAno(r33), 1)} (${antiga ? 'estimativa antiga' : 'projeção'})`;
+    $('cenario-info').textContent = CEN_INFO[prem.cenario];
+    for (const id of ['cbsProj', 'ibsUf', 'ibsMun']) { const el = $(id); el.disabled = prem.cenario !== 'manual'; if (document.activeElement !== el) el.value = numFmt(prem[id], 'pct'); }
+    $('tab-aliq').innerHTML = '<thead><tr><th>Ano</th><th>CBS</th><th>IBS</th><th>Situação</th></tr></thead><tbody>' +
+      ANOS.map(t => { const r = regrasAno(t); return `<tr><td>${t}</td><td>${pp(r.cbs, 1)}</td><td>${pp(rhe(r.ibsUf + r.ibsMun, 4), 1)}</td><td class="txt">${STATUS_ET(r.status)}</td></tr>`; }).join('') + '</tbody>';
+    const pz = prazoHibrido();
+    $('prazo-info').innerHTML = `<span><b>Jan–jun/2027:</b> prazo ${pz.s1}. Informe a opção que a empresa fez.</span><span><b>Jul–dez/2027:</b> opção ${pz.s2}. O simulador compara Simples puro e híbrido para esse semestre.</span><span>Prazos do CGSN (notícia da Receita Federal, ago/2026). Confirme com o contador.</span>`;
+    const web = est.webinar;
+    $('faixa').classList.toggle('off', !web);
+    $('faixa-txt').innerHTML = web
+      ? '<b>Dados fictícios · modo webinar.</b> Os números são de uma marcenaria inventada para a demonstração. Esta página é pública e não oferece garantia de confidencialidade: não digite nome, CNPJ, faturamento ou outros dados reais da sua empresa ou de clientes.'
+      : '<b>Página pública.</b> Não há garantia de confidencialidade para o que for digitado aqui. Prefira números aproximados e não informe nome, CNPJ ou dados de clientes.';
+    $('faixa-btn').textContent = web ? 'Sair do modo webinar' : 'Voltar aos dados fictícios';
+    for (const id of ['et-empresa', 'et-checkup', 'ck-ficticio']) { $(id).textContent = web ? 'Dados fictícios' : 'Dados informados'; $(id).className = 'etiqueta ' + (web ? 'alerta' : 'neutra'); }
+    for (const id of ['qEmpresa', 'qResp']) $(id).readOnly = web;
     $('forn-info').textContent = FORN[est.fornPerfil] ? FORN[est.fornPerfil][2] : '';
     $('tipo-info').textContent = TIPOS[est.tipo].info;
     $('lente-info').textContent = merc
@@ -1404,11 +1618,11 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   // ───────── Comparar regimes ─────────
   function renderComparar(sim) {
     const merc = est.lente === 'mercado', i = ANOS.indexOf(est.ano), c = sim.comp[i];
-    const atualId = est.atual === 'simples' ? 'sn' : est.atual;
+    const atualId = est.atual === 'simples' ? (est.hbS1 === 'sim' && c.t >= 2027 ? 'hb' : 'sn') : est.atual;
     const oAtual = c.op.find(o => o.id === atualId) || c.op[0];
     const ord = [...c.op].sort((a, b) => b.valor - a.valor);
     const m = c.melhor;
-    $('big-rot').textContent = `Melhor regime em ${c.t} com ${est.mix}% de vendas PJ`;
+    $('big-rot').textContent = `Melhor regime em ${c.t} com ${est.mix}% de vendas PJ com crédito`;
     $('big').textContent = NOME[m.id]; $('big').style.color = `var(${COR[m.id]})`;
     $('big-sub').textContent = merc
       ? `Lucro líquido pelo mix: ${brl0(m.lucro)} por projeto${m.id === oAtual.id ? ' · é o seu regime atual' : ` · ${difBRL(m.lucro - oAtual.lucro)} contra o ${NOME[oAtual.id]}`}`
@@ -1422,6 +1636,8 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       : `Na venda PF, o melhor é o <b>${esc(NOME[bestPF.id])}</b>; na venda PJ, o <b>${esc(NOME[bestPJ.id])}</b>. O mix de vendas decide.`);
     if (sim.sn.fora) frases.push('Com faturamento acima de R$ 3,6 milhões, o Simples fica fora da comparação.');
     else if (c.t === 2026) frases.push('O híbrido entra na comparação a partir de 2027.');
+    else if (c.t === 2027) frases.push(`No Simples, 2027 tem dois semestres: de janeiro a junho vale a opção já feita (${esc(s1Txt())}; prazo encerrado em 30/10/2026); de julho a dezembro, a escolha entre Simples puro e híbrido ainda está aberta (opção em março de 2027). As colunas do Simples mostram a média do ano.`);
+    { const st = regrasAno(c.t).status; if (st !== 'legal') frases.push(STATUS_FRASE(st, c.t)); }
     if (merc) frases.push(`Todos os regimes partem do mesmo contrato de ${brl(sim.V)}, preço que você pratica hoje no ${esc(NOME[est.atual])}.`);
     $('resumo').innerHTML = frases.map(f => `<p>${f}</p>`).join('');
 
@@ -1479,15 +1695,18 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     else if (pf.trib.total === 0) frases.push(`Com redução de 100%, não há IBS/CBS a cobrar em ${a.t}. PF e PJ pagam o mesmo contrato de <b>${brl(pf.contrato)}</b>.`);
     else frases.push(`Em ${a.t}, o cliente PF paga <b>${brl(pf.contrato)}</b>. O cliente PJ paga <b>${brl(pj.contrato)}</b>, recupera ${brl(pj.credito)} de IBS/CBS e fica com custo efetivo de <b>${brl(pj.custo)}</b>.`);
     frases.push(`No ${nome}, o IRPJ e a CSLL levam ${brl(pf.ircs)} na venda PF${rg === 'presumido' ? ` (${pp(rhe(sim.tp * 100, 4))} da receita, pela presunção)` : ' (sobre o lucro do projeto)'}. Lucro líquido: <b>${brl(pf.lucro)}</b> na venda PF e <b>${brl(pj.lucro)}</b> na venda PJ.`);
+    { const tb = pf.trib, nom = rhe(tb.cbs.pAliq + tb.uf.pAliq + tb.mun.pAliq, 4), ef = rhe(tb.cbs.pEf + tb.uf.pEf + tb.mun.pEf, 4);
+      frases.push(`Base do IBS/CBS na venda PF: <b>${brl(tb.vBC)}</b>, a receita sem ICMS${a.t === 2026 ? ' e sem PIS/Cofins' : ''} (LC 214, art. 12, §2º). Alíquota nominal de ${pp(nom)}${ef !== nom ? `, efetiva de ${pp(ef)} depois da redução` : ''}.`); }
+    if (a.r.status !== 'legal') frases.push(STATUS_FRASE(a.r.status, a.t));
     if (est.lente === 'mercado' && a.t !== 2026) frases.push(`Ao preço de mercado, a margem líquida na venda PF vai de ${pct(base.pf.margem)} em 2026 para <b>${pct(pf.margem)}</b> em ${a.t}.`);
     $('resumo').innerHTML = frases.map(f => `<p>${f}</p>`).join('');
 
     const ibsTxt = a.t === 2026 ? 'IBS/CBS destacado (compensável)' : 'IBS/CBS na nota';
     const cartao = (titulo, desc, tr, x, b) => `<section class="card"><header>${amostra(COR[rg], tr)}<h3>${titulo}</h3><p>${desc}</p></header><dl class="linhas">${
       linha('Valor do contrato', brl(x.contrato)) + linha(ibsTxt, brl(x.trib.total)) + linha('Crédito do cliente', brl(x.credito)) +
-      linha('Custo efetivo do cliente', brl(x.custo), true) + linha('IRPJ e CSLL', brl(x.ircs)) + linha('Lucro líquido', brl(x.lucro), true) +
+      linha('Custo líquido do cliente após o crédito', brl(x.custo), true) + linha('IRPJ e CSLL', brl(x.ircs)) + linha('Lucro líquido', brl(x.lucro), true) +
       linha('Margem líquida', `${etiquetaMargem(x.margem)}${pct(x.margem)}`)}</dl></section>`;
-    $('cards').innerHTML = cartao('Venda para pessoa física', 'Consumidor final: não recupera IBS/CBS.', false, pf, base.pf) + cartao('Venda para empresa', 'Regime regular, uso próprio: recupera o IBS/CBS destacado.', true, pj, base.pj);
+    $('cards').innerHTML = cartao('Venda para pessoa física', 'Consumidor final: não recupera IBS/CBS.', false, pf, base.pf) + cartao('Venda para empresa', 'Empresa que aproveita o crédito (regime regular ou híbrido, uso na atividade): recupera o IBS/CBS destacado.', true, pj, base.pj);
 
     $('dre-tit').textContent = `Resultado do projeto em ${a.t} · ${nome}`;
     const L = (rot, f, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${rot}</td><td>${f(pf)}</td><td>${f(pj)}</td></tr>`;
@@ -1504,11 +1723,11 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       L('= Lucro antes de IRPJ/CSLL', x => brl(x.antes), 'total') +
       L(rg === 'presumido' ? `(−) IRPJ e CSLL (${pp(rhe(sim.tp * 100, 4))} da receita)` : '(−) IRPJ e CSLL (sobre o lucro)', x => neg(x.ircs)) +
       L('= Lucro líquido', x => brl(x.lucro), 'total') + L('Margem líquida', x => pct(x.margem), 'total') +
-      L('Crédito de IBS/CBS do cliente', x => brl(x.credito), 'sub') + L('Custo efetivo para o cliente', x => brl(x.custo), 'sub') + '</tbody>';
+      linhasBase(L) + '</tbody>';
 
     $('tab-tit').textContent = `Ano a ano · ${nome}`;
-    $('tab-anos').innerHTML = `<thead><tr><th>Ano</th><th>Fase</th><th>CBS</th><th>IBS</th><th>ICMS</th><th>IBS/CBS<br>(PF)</th><th>Insumos<br>líquidos</th><th>Contrato<br>PF</th><th>Lucro<br>PF</th><th>Margem<br>PF</th><th>Custo efetivo<br>PJ</th><th>Lucro<br>PJ</th><th>Margem<br>PJ</th><th>IBS/CBS a recolher<br>(PF, estim.)</th></tr></thead><tbody>` +
-      sim.anos.map(x => `<tr class="clicavel${x.t === est.ano ? ' sel' : ''}" data-ano="${x.t}" tabindex="0"><td>${x.t}</td><td class="txt">${esc(x.fase)}</td>
+    $('tab-anos').innerHTML = `<thead><tr><th>Ano</th><th>Fase</th><th>Situação</th><th>CBS</th><th>IBS</th><th>ICMS</th><th>IBS/CBS<br>(PF)</th><th>Insumos<br>líquidos</th><th>Contrato<br>PF</th><th>Lucro<br>PF</th><th>Margem<br>PF</th><th>Custo efetivo<br>PJ</th><th>Lucro<br>PJ</th><th>Margem<br>PJ</th><th>IBS/CBS a recolher<br>(PF, estim.)</th></tr></thead><tbody>` +
+      sim.anos.map(x => `<tr class="clicavel${x.t === est.ano ? ' sel' : ''}" data-ano="${x.t}" tabindex="0"><td>${x.t}</td><td class="txt">${esc(x.fase)}</td><td class="txt">${STATUS_ET(x.r.status)}</td>
         <td>${pp(x.pf.trib.cbs.pEf)}</td><td>${pp(rhe(x.pf.trib.uf.pEf + x.pf.trib.mun.pEf, 4))}</td><td>${pp(x.r.icms)}</td>
         <td>${brl(x.pf.trib.total)}</td><td>${brl0(x.insLiq)}</td><td>${brl(x.pf.contrato)}</td><td>${brl0(x.pf.lucro)}</td><td>${pct(x.pf.margem)}</td>
         <td>${brl(x.pj.custo)}</td><td>${brl0(x.pj.lucro)}</td><td>${pct(x.pj.margem)}</td><td>${x.recolher == null ? '—' : brl(x.recolher)}</td></tr>`).join('') + '</tbody>';
@@ -1533,10 +1752,11 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       frases.push('Escolha 2027 ou um ano posterior para comparar com o híbrido.');
     } else {
       const hbMelhor = merc ? a.bHB.lucro > a.bSN.lucro + 1e-6 : a.bHB.custo < a.bSN.custo - 1e-6;
-      $('big-rot').textContent = `Simples Nacional · melhor caminho em ${a.t} com ${est.mix}% de vendas PJ`;
+      $('big-rot').textContent = a.t === 2027 ? `Simples Nacional · melhor caminho para julho a dezembro de 2027 com ${est.mix}% de vendas PJ com crédito` : `Simples Nacional · melhor caminho em ${a.t} com ${est.mix}% de vendas PJ com crédito`;
       $('big').textContent = hbMelhor ? 'Híbrido' : 'Simples puro';
       $('big').style.color = hbMelhor ? 'var(--hb)' : 'var(--sn)';
-      $('big-sub').textContent = merc ? `Lucro líquido pelo mix: ${brl0(a.bSN.lucro)} no Simples puro e ${brl0(a.bHB.lucro)} no híbrido` : `Custo médio do cliente: ${brl0(a.bSN.custo)} no Simples puro e ${brl0(a.bHB.custo)} no híbrido`;
+      $('big-sub').textContent = (a.t === 2027 ? 'Média de 2027 · ' : '') + (merc ? `Lucro líquido pelo mix: ${brl0(a.bSN.lucro)} no Simples puro e ${brl0(a.bHB.lucro)} no híbrido` : `Custo médio do cliente: ${brl0(a.bSN.custo)} no Simples puro e ${brl0(a.bHB.custo)} no híbrido`);
+      if (a.t === 2027) frases.push(`<b>2027 por semestre.</b> Janeiro a junho: ${a.s1 === 'hb' ? 'híbrido' : 'Simples puro'}, conforme a opção informada (prazo encerrado em 30/10/2026). Julho a dezembro: a opção é em março de 2027. A comparação abaixo, por projeto, vale para esse semestre; os valores do ano são a média dos dois.`);
       const v = a.vir;
       if (v.tipo === 'acima') frases.push(`<b>Ponto de virada em ${a.t}: o híbrido compensa quando mais de ${pct(v.w, 0)} do faturamento vem de clientes PJ.</b>`);
       else if (v.tipo === 'abaixo') frases.push(`<b>Ponto de virada em ${a.t}: o híbrido compensa quando menos de ${pct(v.w, 0)} do faturamento vem de clientes PJ.</b>`);
@@ -1550,11 +1770,12 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
         frases.push(`O cliente PJ fica com custo efetivo de <b>${brl(a.hb.pj.custo)}</b> no híbrido contra ${brl(a.sn.pj.custo)} no Simples puro (${sinal(a.hb.pj.custo / a.sn.pj.custo - 1)}${pct(Math.abs(a.hb.pj.custo / a.sn.pj.custo - 1))}).`);
       }
     }
+    if (a.r.status !== 'legal') frases.push(STATUS_FRASE(a.r.status, a.t));
     $('resumo').innerHTML = frases.map(f => `<p>${f}</p>`).join('');
     const mini = r => `<div class="tabela"><table class="mini"><thead><tr><th></th><th>Venda PF</th><th>Venda PJ</th></tr></thead><tbody>
       <tr><td>Valor do contrato</td><td>${brl(r.pf.contrato)}</td><td>${brl(r.pj.contrato)}</td></tr>
       <tr><td>Crédito do cliente</td><td>${brl(r.pf.credito)}</td><td>${brl(r.pj.credito)}</td></tr>
-      <tr class="forte"><td>Custo do cliente</td><td>${brl(r.pf.custo)}</td><td>${brl(r.pj.custo)}</td></tr>
+      <tr class="forte"><td>Custo líquido do cliente</td><td>${brl(r.pf.custo)}</td><td>${brl(r.pj.custo)}</td></tr>
       <tr class="forte"><td>Lucro líquido</td><td>${brl(r.pf.lucro)}</td><td>${brl(r.pj.lucro)}</td></tr>
       <tr><td>Margem líquida</td><td>${pct(r.pf.margem)}</td><td>${pct(r.pj.margem)}</td></tr></tbody></table></div>`;
     $('cards').innerHTML =
@@ -1573,14 +1794,14 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       L('(−) Insumos, preço pago ao fornecedor', x => neg(x.insumos)) + L('(+) Crédito de IBS/CBS nas compras', x => brl(x.credCompras)) +
       L('(−) Mão de obra própria', () => neg(est.mo)) + L('(−) Outros custos', () => neg(est.outros)) + L('(−) Despesas fixas', () => neg(a.F)) +
       L('= Lucro líquido', x => brl(x.lucro), 'total') + L('Margem líquida', x => pct(x.margem), 'total') +
-      L('Crédito de IBS/CBS do cliente', x => brl(x.credito), 'sub') + L('Custo efetivo para o cliente', x => brl(x.custo), 'sub') + '</tbody>';
+      linhasBase(L) + '</tbody>';
     $('tab-tit').textContent = 'Ano a ano · Simples Nacional';
     const f2 = (x, k) => merc ? brl0(x[k].lucro) : brl0(x[k].custo);
     $('tab-anos').innerHTML = `<thead><tr class="grupo"><th></th><th></th><th></th><th></th><th></th><th></th><th colspan="2">${merc ? 'Lucro PF' : 'Custo PF'}</th><th colspan="2">${merc ? 'Lucro PJ' : 'Custo PJ'}</th><th></th></tr>
       <tr><th>Ano</th><th>Fase</th><th>DAS<br>efetivo</th><th>IBS/CBS<br>no DAS</th><th>IBS/CBS<br>híbrido</th><th>Insumos<br>pagos</th><th>Simples</th><th>Híbrido</th><th>Simples</th><th>Híbrido</th><th>Ponto de virada</th></tr></thead><tbody>` +
-      sim.anos.map(x => `<tr class="clicavel${x.t === est.ano ? ' sel' : ''}" data-ano="${x.t}" tabindex="0"><td>${x.t}</td><td class="txt">${esc(x.fase)}</td>
+      sim.anos.map(x => `<tr class="clicavel${x.t === est.ano ? ' sel' : ''}" data-ano="${x.t}" tabindex="0"><td>${x.t}</td><td class="txt">${esc(x.fase)}${x.t === 2027 ? ' · média dos semestres' : ''} ${STATUS_ET(x.r.status)}</td>
         <td>${pp(rhe(sim.d.efetiva, 4))}</td><td>${x.t <= 2026 ? '—' : pp(rhe(x.pC + x.pI, 4))}</td><td>${x.t <= 2026 ? '—' : pp(rhe(x.k * 100, 4))}</td><td>${brl0(x.G)}</td>
-        <td>${f2(x.sn, 'pf')}</td><td>${x.hb ? f2(x.hb, 'pf') : '—'}</td><td>${f2(x.sn, 'pj')}</td><td>${x.hb ? f2(x.hb, 'pj') : '—'}</td>
+        <td>${f2(x.snAno, 'pf')}</td><td>${x.hbAno ? f2(x.hbAno, 'pf') : '—'}</td><td>${f2(x.snAno, 'pj')}</td><td>${x.hbAno ? f2(x.hbAno, 'pj') : '—'}</td>
         <td class="txt">${esc(textoVirada(x.vir))}</td></tr>`).join('') + '</tbody>';
     ligarTabela();
   }
@@ -1588,44 +1809,68 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   // ───────── Check-up 2027 ─────────
   const SEM = { verde: '<span class="etiqueta ok">Verde · fazer</span>', amarelo: '<span class="etiqueta alerta">Amarelo · com parecer</span>', vermelho: '<span class="etiqueta perigo">Vermelho · não fazer</span>' };
   const SEMTXT = { verde: 'VERDE', amarelo: 'AMARELO', vermelho: 'VERMELHO' };
-  const valorAlav = x => x.rotulo ? x.rotulo : x.ganho > 0 ? `${brl0(x.ganho)} por ano` : x.ganho === 0 ? 'já no melhor caminho' : x.pontual > 0 ? `${brl0(x.pontual)} pontual` : x.pontual === 0 ? 'sem perda relevante' : x.emJogo > 0 ? `${brl0(x.emJogo)} por ano em jogo` : x.sem === 'vermelho' ? 'não fazer' : 'a quantificar com parecer';
+  const plu = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const valorAlav = x => {
+    if (x.rotulo) return x.rotulo;
+    if (x.ganho > 0) return x.periodo === 's2' ? `${brl0(x.ganho)} em 2027 (jul–dez)` : `${brl0(x.ganho)} por ano`;
+    if (x.ganho === 0) return 'já no melhor caminho';
+    if (x.pontual > 0) return `${brl0(x.pontual)} pontual${x.periodo === 's2' ? ' (jul–dez/2027)' : ''}`;
+    if (x.pontual === 0) return 'sem perda relevante';
+    if (x.credCliente > 0) return `${brl0(x.credCliente)} por ano de crédito do cliente`;
+    if (x.emJogo > 0) return `${brl0(x.emJogo)} por ano em jogo`;
+    return x.sem === 'vermelho' ? 'não fazer' : 'a quantificar com parecer';
+  };
   function renderCheckup() {
     const ck = ENGINE.checkup(est);
     if (ck.erro) { $('erro').textContent = ck.erro; $('erro').hidden = false; return; }
-    const V = ck.sim.V, nomeAtual = ck.NOMES[ck.atualId], nomeRec = ck.NOMES[ck.rec];
-    $('ck-big').textContent = `${brl0(ck.total)} por ano`;
-    $('ck-sub').textContent = `${ck.pontual > 0 ? `Mais ${brl0(ck.pontual)} de impacto pontual · ` : ''}${ck.cont.verde} verdes · ${ck.cont.amarelo} amarelas · ${ck.cont.vermelho} vermelhas`;
+    const V = ck.sim.V, nomeAtual = ck.NOMES[ck.atualId], nomeRec = ck.NOMES[ck.rec], meio = ck.fAno < 1 || (ck.semestral && ck.muda);
+    const ibs27 = rhe(ck.r27.ibsUf + ck.r27.ibsMun, 4), tot33 = totalAno(ck.r33), antiga = ck.prem.cenario === 'antiga';
+    const nAm = `${ck.cont.amarelo} ${ck.cont.amarelo === 1 ? 'alavanca amarela' : 'alavancas amarelas'}`;
+    $('ck-anual').textContent = brl0(ck.total);
+    $('ck-anual-txt').textContent = meio ? 'Alavancas verdes, na própria empresa. As que dependem do híbrido contam só julho a dezembro de 2027.' : 'Alavancas verdes com valor anual, na própria empresa.';
+    $('ck-pontual').textContent = brl0(ck.pontual);
+    $('ck-cred').textContent = ck.credCliente > 0 ? `${brl0(ck.credCliente)}` : '—';
+    $('ck-jogo').textContent = ck.emJogo > 0 ? brl0(ck.emJogo) : nAm;
+    $('ck-sub').textContent = `Os quatro números não se somam: medem coisas diferentes. Cada valor das alavancas é arredondado para reais inteiros, e cada total soma os valores exibidos. ${plu(ck.cont.verde, 'verde', 'verdes')} · ${plu(ck.cont.amarelo, 'amarela', 'amarelas')} · ${plu(ck.cont.vermelho, 'vermelha', 'vermelhas')}.`;
     $('ck-resumo').innerHTML = [
-      `Caminho recomendado para 2027: <b>${esc(nomeRec)}</b>${ck.muda ? ` (hoje: ${esc(nomeAtual)})` : ', o regime atual'}.${ck.best33.id !== ck.rec ? ` Em 2033 o melhor passa a ser o <b>${esc(ck.NOMES[ck.best33.id])}</b>.` : ''}`,
-      `O ganho soma as alavancas verdes com valor anual. Impacto pontual é crédito na compra de máquinas e tributo evitado na carteira de 2027. Base: ${ck.N.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} projetos por ano (faturamento dividido pelo contrato típico de ${brl(V)}).`,
-      'Comece pelas verdes. As amarelas pedem parecer de contador ou advogado; as vermelhas não devem ser feitas.',
+      `Caminho recomendado para ${ck.semestral ? 'julho a dezembro de 2027' : '2027'}: <b>${esc(nomeRec)}</b>${ck.muda ? ` (hoje: ${esc(nomeAtual)})` : ', o regime atual'}.${ck.semestral ? ` No Simples, a decisão aberta é a de julho a dezembro (opção em março de 2027); janeiro a junho segue a opção já feita (${esc(s1Txt())}).` : ''}${ck.best33.id !== ck.rec ? ` Em 2033 o melhor passa a ser o <b>${esc(ck.NOMES[ck.best33.id])}</b>.` : ''}`,
+      `Base: ${ck.N.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} projetos por ano (faturamento dividido pelo contrato típico de ${brl(V)}), com ${est.mix}% das vendas para empresas que aproveitam o crédito.`,
+      antiga ? '<b>Atenção:</b> premissas da estimativa antiga de 2024 (8,8% + 17,7%), só para comparação; em 2027 elas não são as alíquotas legais.'
+        : `Alíquotas: em 2027, CBS de ${pp(ck.r27.cbs, 1)} e IBS de ${pp(ibs27, 1)}, legais; em 2033, ${pp(tot33, 1)}, projeção do modelo e não alíquota oficial.`,
+      'Comece pelas verdes, cumprindo o que cada uma exige em "Depende de". As amarelas pedem parecer de contador ou advogado; as vermelhas não devem ser feitas.',
     ].map(f => `<p>${f}</p>`).join('');
     $('alavancas').innerHTML = ck.ap.map((x, n) => `<article class="alav"><div class="alav-top"><span class="num">${n + 1}</span>${SEM[x.sem]}<h3>${esc(x.titulo)}</h3><span class="valor">${esc(valorAlav(x))}</span></div>
-      <p>${esc(x.porque)}</p><ul>${x.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ul><span class="quem">Quem valida: ${esc(x.valida)}</span></article>`).join('')
+      <p>${esc(x.porque)}</p>${x.depende ? `<p class="depende"><b>Depende de:</b> ${esc(x.depende)}</p>` : ''}<ul>${x.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ul><span class="quem">Quem valida: ${esc(x.valida)}</span></article>`).join('')
       + (ck.na.length ? `<details class="na"><summary>Não se aplica agora (${ck.na.length})</summary><ul>${ck.na.map(x => `<li>${esc(x.titulo)}: ${esc(x.motivo)}</li>`).join('')}</ul></details>` : '');
     const hoje = new Date().toLocaleDateString('pt-BR');
     const t = [];
     t.push('CHECK-UP REFORMA TRIBUTÁRIA 2027');
+    if (est.webinar) t.push('DADOS FICTÍCIOS · EXEMPLO PARA DEMONSTRAÇÃO');
     t.push(`${est.qEmpresa || 'Empresa'} · ${est.qUf}`);
     t.push(`Data: ${hoje} · Responsável: ${est.qResp || '—'}`);
-    t.push('Base de regras: LC 214/2025, LC 123/2006, LC 224/2025 e Lei 15.270/2025 · Simulador Tributário Moveleiro (Diâmetro), regras de nov/2026');
+    t.push('Base de regras: LC 214/2025, Resolução do Senado nº 61/2026, LC 123/2006, LC 224/2025 e Lei 15.270/2025 · Simulador Tributário Moveleiro (Diâmetro), regras de dezembro de 2026');
+    t.push(`Premissas de alíquota: ${CEN_NOME[ck.prem.cenario]}. 2027: CBS ${pp(ck.r27.cbs, 1)} + IBS ${pp(ibs27, 1)} (${antiga ? 'estimativa antiga' : 'legais'}). 2033: ${pp(tot33, 1)} (${antiga ? 'estimativa antiga' : 'projeção do modelo, não alíquota oficial'}).`);
     t.push('', 'PERFIL');
-    t.push(`Regime atual: ${nomeAtual} · Faturamento anual: ${brl0(est.rbt)} · Vendas para empresas: ${est.mix}%`);
+    t.push(`Regime atual: ${NOME[est.atual]}${est.atual === 'simples' ? ` (janeiro a junho de 2027: ${s1Txt()})` : ''} · Faturamento anual: ${brl0(est.rbt)} · Vendas para empresas que aproveitam o crédito: ${est.mix}%`);
     t.push(`Contrato típico: ${brl(V)} · Projetos por ano: ${ck.N.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`);
-    t.push('', 'RESULTADO');
-    t.push(`Economia potencial identificada: ${brl0(ck.total)} por ano`);
-    if (ck.pontual > 0) t.push(`Impacto pontual: ${brl0(ck.pontual)} (crédito em máquinas e tributo evitado na carteira de 2027)`);
-    t.push(`Caminho recomendado para 2027: ${nomeRec}${ck.best33.id !== ck.rec ? ` · em 2033: ${ck.NOMES[ck.best33.id]}` : ''}`);
+    t.push('', 'RESULTADO (os quatro valores medem coisas diferentes e não se somam)');
+    t.push(`Economia estimada em 2027, alavancas verdes: ${brl0(ck.total)}${meio ? ' (as que dependem do híbrido contam só julho a dezembro)' : ''}`);
+    t.push(`Impacto pontual, uma vez: ${brl0(ck.pontual)} (crédito em máquinas e tributo evitado na carteira de 2027)`);
+    t.push(`Crédito do cliente PJ: ${ck.credCliente > 0 ? `${brl0(ck.credCliente)} por ano` : '—'} (fica com o cliente se o preço for igual para PF e PJ; não é lucro da empresa)`);
+    t.push(`Em jogo, com parecer: ${ck.emJogo > 0 ? `${brl0(ck.emJogo)} por ano` : 'a quantificar'} · ${nAm}`);
+    t.push('Valores arredondados para reais inteiros; cada total soma os valores mostrados nas recomendações.');
+    t.push(`Caminho recomendado para ${ck.semestral ? 'julho a dezembro de 2027' : '2027'}: ${nomeRec}${ck.semestral ? ' (decisão de julho a dezembro, opção em março de 2027)' : ''}${ck.best33.id !== ck.rec ? ` · em 2033: ${ck.NOMES[ck.best33.id]}` : ''}`);
     t.push('', 'RECOMENDAÇÕES');
     ck.ap.forEach((x, n) => {
       t.push(`${n + 1}. [${SEMTXT[x.sem]}] ${x.titulo} · ${valorAlav(x)}`);
       t.push(`   Por quê: ${x.porque}`);
+      if (x.depende) t.push(`   Depende de: ${x.depende}`);
       t.push(`   Próximos passos: ${x.passos.join('; ')}.`);
       t.push(`   Quem valida: ${x.valida}`);
     });
     if (ck.na.length) { t.push('', 'NÃO SE APLICA AGORA'); ck.na.forEach(x => t.push(`- ${x.titulo}: ${x.motivo}`)); }
     t.push('', 'IMPORTANTE');
-    t.push('Simulação gerencial feita com o projeto típico informado. As alíquotas de 2027 em diante são estimativas. Nenhuma recomendação deve ser implementada sem a validação do profissional indicado em cada item.');
+    t.push('Simulação gerencial feita com o projeto típico informado. Alíquotas legais só em 2026 e 2027; de 2028 em diante, projeção do modelo, não alíquota oficial. Recomendações com "Depende de" exigem prova, classificação fiscal correta ou parecer. Nenhuma recomendação deve ser implementada sem a validação do profissional indicado em cada item.');
     $('relatorio').textContent = t.join('\n');
   }
   $('copiar').addEventListener('click', () => {
@@ -1638,9 +1883,9 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   // ───────── Assistente de teses (capacidade sample) ─────────
   const REGRAS = `Você é o assistente de teses tributárias da Diâmetro, consultoria de gestão para marcenarias e fábricas de móveis no Brasil. Você conversa com o consultor sobre uma empresa cliente e propõe teses de elisão fiscal: economia lícita, planejada antes do fato gerador, com propósito negocial e prova.
 
-Contexto legal (novembro de 2026; confirme o que for usar):
-- Reforma do consumo (LC 214/2025): CBS e IBS substituem PIS/Cofins (2027), ICMS e ISS (transição de 2029 a 2032, IBS pleno em 2033). Crédito amplo: gera crédito o que é usado na atividade, exceto uso e consumo pessoal. Alíquota cheia estimada em 26,5% (CBS 8,8% + IBS 17,7%), ainda a ser fixada.
-- Simples Nacional (LC 123): a partir de 2027 a empresa pode recolher IBS e CBS por fora (híbrido). No Simples puro, o comprador do regime regular só credita o IBS/CBS que está no DAS (LC 214, art. 47, §9º). Nos Anexos I e II, o DAS inclui IRPJ, CSLL e o INSS patronal com RAT.
+Contexto legal (dezembro de 2026; confirme o que for usar):
+- Reforma do consumo (LC 214/2025): CBS e IBS substituem PIS/Cofins (2027), ICMS e ISS (transição de 2029 a 2032, IBS pleno em 2033). Crédito amplo: gera crédito o que é usado na atividade, exceto uso e consumo pessoal. Alíquotas legais: 2026 é ano de teste (CBS 0,9% + IBS 0,1%, compensáveis). Em 2027, CBS de referência fixada em 10,5% pela Resolução do Senado nº 61/2026, aplicada com redução de 0,1 ponto (10,4%, LC 214, art. 347), e IBS de 0,05% estadual + 0,05% municipal (art. 344). De 2028 em diante as alíquotas de referência ainda não foram fixadas: todo número é projeção, e o simulador usa a premissa indicada nos dados abaixo. A estimativa de 26,5% (CBS 8,8% + IBS 17,7%) é de 2024 e não é alíquota oficial: não a apresente como atual.
+- Simples Nacional (LC 123): a partir de 2027 a empresa pode recolher IBS e CBS por fora (híbrido). A opção é por semestre: para janeiro a junho de 2027 o prazo terminou em 30/10/2026; para julho a dezembro, a opção é em março de 2027 (CGSN). Não recomende o híbrido para o ano todo de 2027. No Simples puro, o comprador do regime regular só credita o IBS/CBS que está no DAS (LC 214, art. 47, §9º). Nos Anexos I e II, o DAS inclui IRPJ, CSLL e o INSS patronal com RAT.
 - Lucro Presumido: presunção de 8% (IRPJ) e 12% (CSLL) na venda de mercadorias e produtos, com acréscimo de 10% sobre a receita acima de R$ 5 milhões por ano (LC 224/2025, com divergências e ações judiciais). IRPJ de 15% mais adicional de 10% sobre a base acima de R$ 240 mil por ano; CSLL de 9%. Despesas não reduzem esse imposto.
 - Lucro Real: IRPJ de 15% mais adicional de 10% sobre o lucro acima de R$ 240 mil por ano; CSLL de 9%. Despesas necessárias, depreciação e manutenção reduzem o imposto. A depreciação de bens móveis pode ser acelerada pelo número de turnos (1,5 vez com dois turnos de 8 horas, 2 vezes com três). Gasto que aumenta a vida útil do bem em mais de um ano é capitalizado. Veículos só são dedutíveis se ligados à produção ou à venda.
 - Lucros e dividendos (Lei 15.270/2025): retenção de 10% sobre o total pago no mês acima de R$ 50 mil, da mesma empresa ao mesmo sócio; IR mínimo para rendas acima de R$ 600 mil por ano.
@@ -1656,6 +1901,7 @@ Se o consultor pedir algo [VERMELHO], responda com essa explicação e com a alt
 
 Como responder:
 - Português do Brasil, direto, no tom de um consultor sênior. Não use tabelas.
+- Os dados podem ser fictícios, de demonstração. Nunca peça nome, CNPJ, faturamento ou outros dados reais e identificáveis de participantes.
 - Use os dados da empresa abaixo. Quando der, quantifique com a conta aberta (valor × taxa = resultado) e marque como estimativa. Não invente números da empresa: se faltar um dado, diga qual e faça uma suposição explícita.
 - Cite base legal só quando tiver certeza; caso contrário, escreva "base legal a confirmar com o contador". Não invente números de artigo.
 - Para cada tese, use este formato:
@@ -1684,14 +1930,15 @@ Como responder:
   function contextoEmpresa() {
     const L = [];
     const q = (rot, v) => L.push(`- ${rot}: ${v}`);
+    if (est.webinar) L.push('ATENÇÃO: dados fictícios de demonstração (modo webinar). Não peça dados reais.');
     L.push('Empresa e projeto típico:');
     q('Empresa', est.qEmpresa || 'não informada'); q('Estado da fábrica', est.qUf);
-    q('Regime atual', NOME[est.atual]); q('Faturamento anual', brl0(est.rbt)); q('Atividade no Simples', `Anexo ${est.anexo}`);
-    q('Vendas para empresas (PJ)', `${est.mix}%`); q('ICMS na venda', `${numFmt(est.icms, 'pct')}%`); q('INSS patronal fora do Simples', `${numFmt(est.enc, 'pct')}% da mão de obra`);
+    q('Regime atual', NOME[est.atual]); q('Faturamento anual', brl0(est.rbt)); q('Atividade no Simples', `Anexo ${est.anexo}`); q('Simples: opção de janeiro a junho de 2027', s1Txt());
+    q('Vendas para empresas que aproveitam o crédito de IBS/CBS', `${est.mix}%`); q('ICMS na venda', `${numFmt(est.icms, 'pct')}%`); q('INSS patronal fora do Simples', `${numFmt(est.enc, 'pct')}% da mão de obra`);
     q('Tipo de produto (regime regular)', TIPOS[est.tipo].info);
     q('Projeto típico', `insumos ${brl0(est.ins)} pelo preço pago; mão de obra ${brl0(est.mo)}; outros custos sem crédito ${brl0(est.outros)}; RT ${numFmt(est.rt, 'pct')}% do contrato; despesas fixas ${numFmt(est.fix, 'pct')}% do faturamento; margem líquida em 2026 ${numFmt(est.m, 'pct')}%`);
     q('Fornecedor', `ICMS ${numFmt(est.icmsF, 'pct')}%, PIS/Cofins ${numFmt(est.pcF, 'pct')}%`);
-    q('Alíquotas cheias usadas', `CBS ${numFmt(est.cbs, 'pct')}%, IBS ${numFmt(est.ibsUf, 'pct')}% + ${numFmt(est.ibsMun, 'pct')}%`);
+    { const r27 = regrasAno(2027), r33 = regrasAno(2033); q('Premissas de alíquota', `${CEN_NOME[premissas(est).cenario]}; 2027: CBS ${pp(r27.cbs, 1)} + IBS ${pp(rhe(r27.ibsUf + r27.ibsMun, 4), 1)}; 2033: CBS ${pp(r33.cbs, 1)} + IBS ${pp(rhe(r33.ibsUf + r33.ibsMun, 4), 1)} (projeção)`); }
     L.push('Respostas do Check-up:');
     q('Faturamento com mobiliário médico', `${numFmt(est.qClin, 'pct')}%`); q('Faturamento com acessibilidade', `${numFmt(est.qAcess, 'pct')}%`);
     q('Insumos de fornecedor do Simples', `${numFmt(est.qFornSN, 'pct')}%`); q('Contratos com entrega em 2027', brl0(est.qCarteira));
@@ -1713,7 +1960,7 @@ Como responder:
         const c = ck.sim.comp[i];
         q(`Lucro líquido por projeto pelo mix em ${t}`, c.op.map(o => `${NOME[o.id]} ${brl0(o.lucro)}`).join('; ') + `; melhor: ${NOME[c.melhor.id]}`);
       }
-      q('Economia identificada no Check-up', `${brl0(ck.total)} por ano, mais ${brl0(ck.pontual)} de impacto pontual`);
+      q('Resultado do Check-up (categorias separadas, não somar)', `economia estimada em 2027 ${brl0(ck.total)}; impacto pontual ${brl0(ck.pontual)}; crédito do cliente PJ ${brl0(ck.credCliente)} por ano (não é lucro da empresa); em jogo com parecer ${ck.emJogo > 0 ? brl0(ck.emJogo) : 'a quantificar'}`);
       L.push('Alavancas do Check-up:');
       ck.ap.forEach(x => L.push(`- [${SEMTXT[x.sem]}] ${x.titulo}: ${valorAlav(x)}`));
       ck.na.forEach(x => L.push(`- [NÃO SE APLICA] ${x.titulo}: ${x.motivo}`));
@@ -1741,7 +1988,7 @@ Como responder:
   const rolarFim = () => { const c = $('conversa'); c.scrollTop = c.scrollHeight; };
   function renderConversa() {
     const c = $('conversa');
-    if (!conversa.length) { c.innerHTML = '<p class="vazio">Comece por um dos atalhos acima ou faça uma pergunta. Quanto mais você contar sobre patrimônio, imóveis, máquinas e planos, melhores ficam as teses.</p>'; return; }
+    if (!conversa.length) { c.innerHTML = est.webinar ? '<p class="vazio">Comece por um dos atalhos acima. No modo webinar, use só informações fictícias.</p>' : '<p class="vazio">Comece por um dos atalhos acima ou faça uma pergunta. Quanto mais você contar sobre patrimônio, imóveis, máquinas e planos, melhores ficam as teses; não informe dados que identifiquem a empresa ou os clientes.</p>'; return; }
     c.innerHTML = '';
     for (const t of conversa) {
       const d = document.createElement('div');
@@ -1762,7 +2009,13 @@ Como responder:
   };
   const DESLIGA = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
   const status = t => { $('assist-status').textContent = t || ''; };
+  function dispAssist(estado, html) {
+    const el = $('assist-disp'); el.className = 'info disp ' + estado; el.innerHTML = html;
+    const a = document.querySelector('#abas a[data-aba="assistente"]');
+    if (estado === 'off') a.dataset.off = '1'; else delete a.dataset.off;
+  }
   function desligarAssistente(texto) {
+    dispAssist('off', `<b>Indisponível nesta abertura.</b> ${esc(texto)}`);
     $('assist-off').textContent = texto; $('assist-off').hidden = false;
     $('assist-chat').hidden = true; $('atalhos').querySelectorAll('button').forEach(b => { b.disabled = true; });
   }
@@ -1809,7 +2062,8 @@ Como responder:
   renderConversa();
   (async () => {
     try { pedirClaude = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('sample') : null; } catch (e) { pedirClaude = null; }
-    if (!pedirClaude) desligarAssistente('O assistente funciona quando o app é aberto pelo Claude (claude.ai). Nesta cópia, use o Check-up e as outras abas.');
+    if (!pedirClaude) desligarAssistente('O assistente só funciona com o app aberto no claude.ai, numa conta conectada que permita o uso do Claude pelo app. Nesta cópia, use o Check-up e as outras abas.');
+    else dispAssist('ok', '<b>Disponível.</b> As perguntas usam o Claude da conta de quem abriu o app, que pode pedir permissão na primeira pergunta. Os dados da coluna ao lado e o que você escrever aqui vão para o Claude: em demonstração, use só dados fictícios.');
   })();
 
   // ───────── Consulta NCM/NBS (base oficial) ─────────
@@ -1849,11 +2103,7 @@ Como responder:
     const pai = c => { for (let n = c.length - 1; n >= 2; n--) if (desc.has(c.slice(0, n))) return `${fmtCod(CS.tipo, c.slice(0, n))} · ${desc.get(c.slice(0, n))}`; return ''; };
     $('cs-res').innerHTML = res.map(c => `<button type="button" class="cs-item" data-c="${c}"><span class="cod">${fmtCod(CS.tipo, c)}</span><span>${esc(desc.get(c))}<span class="pai">${esc(pai(c))}</span></span></button>`).join('');
   }
-  function aliqAno(data) {
-    if (data < '2027-01-01') return { cbs: 0.9, ibsUf: 0.1, ibsMun: 0 };
-    if (data < '2029-01-01') return { cbs: est.cbs, ibsUf: 0.05, ibsMun: 0.05 };
-    return { cbs: est.cbs, ibsUf: est.ibsUf, ibsMun: est.ibsMun };
-  }
+  function aliqAno(data) { return regrasAno(Math.min(2033, Math.max(2026, Number(data.slice(0, 4))))); }
   function linhaClasse(c, data, destaque) {
     const a = aliqAno(data), red = c.red, efet = [a.cbs * (1 - red[0] / 100), a.ibsUf * (1 - red[1] / 100), a.ibsMun * (1 - red[2] / 100)];
     const tot = efet.reduce((x, y) => x + y, 0), tributo = ENGINE.ibscbs(CS.valor, { cbs: efet[0], ibsUf: efet[1], ibsMun: efet[2] }).total;
@@ -1884,7 +2134,7 @@ Como responder:
     const is = t === 'ncm' && CONSULTA.sujeitoIS(D, cod, data);
     const lc116 = t === 'nbs' ? (D.nbs.find(r => r[0] === cod) || [])[2] : null;
     const ano = data.slice(0, 4);
-    det.innerHTML = `<header><h2>${fmtCod(t, cod)} · ${ano}</h2>${is ? '<span class="etiqueta perigo">sujeito ao Imposto Seletivo</span>' : ''}</header>
+    det.innerHTML = `<header><h2>${fmtCod(t, cod)} · ${ano}</h2>${STATUS_ET(aliqAno(data).status)}${is ? '<span class="etiqueta perigo">sujeito ao Imposto Seletivo</span>' : ''}</header>
       <div class="trilha">${trilha.map(([c, d]) => `<span><b>${fmtCod(t, c)}</b>${esc(d)}</span>`).join('')}${lc116 ? `<span><b>LC 116</b>item ${esc(lc116)}</span>` : ''}</div>
       <div class="valor-sim"><label for="cs-valor" class="small muted">Valor para simular</label><div class="inp"><span class="un">R$</span><input id="cs-valor" inputmode="decimal" autocomplete="off" value="${numFmt(CS.valor, 'brl')}"></div></div>
       <h2>Classificações específicas deste código</h2>
@@ -1893,7 +2143,7 @@ Como responder:
       ${geral ? linhaClasse(geral, data) : '<p class="vazio">Regra geral não encontrada para o ano.</p>'}
       <details><summary class="small"><b>Dependem da operação ou de quem fornece (${condicionais.length})</b>: profissões intelectuais, autônomos, locação e venda de imóveis e outras</summary>
         ${condicionais.map(c => linhaClasse(c, data, c.cd === '200052' ? 'exige profissional com conselho' : c.cd === '200027' || c.cd === '200046' ? 'operações com imóveis' : '')).join('')}</details>
-      <p class="small muted">Alíquotas cheias de 2029 em diante usam as estimativas da coluna ao lado. A escolha da classificação depende da operação real; confirme com o contador antes de emitir a nota.</p>`;
+      <p class="small muted">2026 e 2027: alíquotas legais. 2033: projeção do modelo, com as premissas da coluna ao lado, não alíquota oficial. A escolha da classificação depende da operação real; confirme com o contador antes de emitir a nota.</p>`;
     const inp = $('cs-valor');
     inp.addEventListener('change', () => { const v = lerNumero(inp.value); if (Number.isFinite(v) && v >= 0 && v <= 1e10) { CS.valor = v; detalhe(cod); } else inp.value = numFmt(CS.valor, 'brl'); });
   }
@@ -1924,32 +2174,32 @@ Como responder:
       const leg = legenda(ids.map(id => [COR[id], NOME[id]]));
       $('g1-tit').textContent = merc ? 'Lucro líquido na venda PF' : 'Custo do cliente PF';
       $('g1-leg').innerHTML = leg;
-      grafico($('g1'), { rotulo: $('g1-tit').textContent, fase: FASE_RR, series: ids.map(id => serie(id, 'pf')), fmtEixo: eixoBRL, fmtTip: v => v == null ? 'a partir de 2027' : brl0(v) });
+      grafico($('g1'), { rotulo: $('g1-tit').textContent, fase: faseG(FASE_RR), series: ids.map(id => serie(id, 'pf')), fmtEixo: eixoBRL, fmtTip: v => v == null ? 'a partir de 2027' : brl0(v) });
       $('g2-tit').textContent = merc ? 'Lucro líquido na venda PJ' : 'Custo efetivo do cliente PJ';
       $('g2-leg').innerHTML = leg;
-      grafico($('g2'), { rotulo: $('g2-tit').textContent, fase: FASE_RR, series: ids.map(id => serie(id, 'pj')), fmtEixo: eixoBRL, fmtTip: v => v == null ? 'a partir de 2027' : brl0(v) });
+      grafico($('g2'), { rotulo: $('g2-tit').textContent, fase: faseG(FASE_RR), series: ids.map(id => serie(id, 'pj')), fmtEixo: eixoBRL, fmtTip: v => v == null ? 'a partir de 2027' : brl0(v) });
     } else if (aba === 'simples') {
       const anos = ultimo.sn.anos;
       $('g1-tit').textContent = merc ? 'Lucro líquido pelo seu mix' : 'Custo médio do cliente pelo seu mix';
       $('g1-leg').innerHTML = legenda([['--sn', 'Simples puro'], ['--hb', 'Híbrido']]);
-      grafico($('g1'), { rotulo: $('g1-tit').textContent, fase: FASE_SN,
+      grafico($('g1'), { rotulo: $('g1-tit').textContent, fase: faseG(FASE_SN),
         series: [{ nome: 'Simples puro', curto: 'SN', cor: '--sn', v: anos.map(x => merc ? x.bSN.lucro : x.bSN.custo) }, { nome: 'Híbrido', curto: 'HB', cor: '--hb', v: anos.map(x => x.bHB ? (merc ? x.bHB.lucro : x.bHB.custo) : null) }],
         fmtEixo: eixoBRL, fmtTip: v => v == null ? 'a partir de 2027' : brl0(v), extra: { rot: 'Vendas PJ', f: () => est.mix + '%' } });
       $('g2-tit').textContent = 'Ponto de virada do híbrido';
       $('g2-leg').innerHTML = legenda([['--hb', 'Vendas PJ a partir das quais o híbrido compensa']]);
-      grafico($('g2'), { rotulo: 'Ponto de virada por ano', fase: FASE_SN,
+      grafico($('g2'), { rotulo: 'Ponto de virada por ano', fase: faseG(FASE_SN),
         series: [{ nome: 'Ponto de virada', curto: '', cor: '--hb', v: anos.map(x => !x.vir ? null : x.vir.tipo === 'nunca' ? 1 : Math.min(1, Math.max(0, x.vir.w))) }],
         fmtEixo: v => pct(v, 0), dominio: [0, 1], fmtTip: (v, i) => textoVirada(anos[i].vir), ref: { v: est.mix / 100, rot: `seu mix: ${est.mix}%` } });
     } else {
       const sim = aba === 'real' ? ultimo.real : ultimo.pres, anos = sim.anos, cor = COR[sim.rg];
       $('g1-tit').textContent = 'Custo efetivo para o cliente';
       $('g1-leg').innerHTML = legenda([[cor, 'Cliente PF'], [cor, 'Cliente PJ', true]]);
-      grafico($('g1'), { rotulo: 'Custo efetivo para o cliente por ano', fase: FASE_RR,
+      grafico($('g1'), { rotulo: 'Custo efetivo para o cliente por ano', fase: faseG(FASE_RR),
         series: [{ nome: 'Cliente PF', curto: 'PF', cor, v: anos.map(x => x.pf.custo) }, { nome: 'Cliente PJ', curto: 'PJ', cor, tracejado: true, v: anos.map(x => x.pj.custo) }],
         fmtEixo: eixoBRL, fmtTip: v => brl0(v), extra: { rot: 'Diferença', f: i => brl0(anos[i].pf.custo - anos[i].pj.custo) } });
       $('g2-tit').textContent = 'Lucro líquido por projeto';
       $('g2-leg').innerHTML = legenda([[cor, 'Venda PF'], [cor, 'Venda PJ', true]]);
-      grafico($('g2'), { rotulo: 'Lucro líquido por ano', fase: FASE_RR,
+      grafico($('g2'), { rotulo: 'Lucro líquido por ano', fase: faseG(FASE_RR),
         series: [{ nome: 'Venda PF', curto: 'PF', cor, v: anos.map(x => x.pf.lucro) }, { nome: 'Venda PJ', curto: 'PJ', cor, tracejado: true, v: anos.map(x => x.pj.lucro) }],
         fmtEixo: eixoBRL, fmtTip: v => brl0(v), extra: { rot: 'Pelo mix', f: i => brl0(anos[i].blendLucro) } });
     }
@@ -1962,9 +2212,9 @@ Como responder:
   // Conferência
   const CASOS = [
     { desc: 'IBS/CBS · cozinha 2026 · base 38.000,00 · CBS 0,9% · IBS 0,1%', api: { CBS: 342.00, IBS: 38.00 }, calc: () => { const t = ibscbs(38000, { cbs: 0.9, ibsUf: 0.1, ibsMun: 0 }); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
-    { desc: 'IBS/CBS · projeto 2027 · base 77.044,00 sem ICMS · CBS 8,8% · IBS 0,05% + 0,05%', api: { CBS: 6779.87, IBS: 77.04 }, calc: () => { const t = ibscbs(77044, { cbs: 8.8, ibsUf: 0.05, ibsMun: 0.05 }); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
-    { desc: 'IBS/CBS · projeto 2033 · base 94.000,00 · CBS 8,8% · IBS 8,85% + 8,85%', api: { CBS: 8272.00, IBS: 16638.00 }, calc: () => { const t = ibscbs(94000, { cbs: 8.8, ibsUf: 8.85, ibsMun: 8.85 }); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
-    { desc: 'IBS/CBS · maca clínica 2033 · cClassTrib 200030 · redução de 60% · base 18.000,00', api: { CBS: 633.60, IBS: 1274.40 }, calc: () => { const t = ibscbs(18000, { cbs: 8.8, ibsUf: 8.85, ibsMun: 8.85 }, 60); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
+    { desc: 'IBS/CBS · base 77.044,00 · CBS de 8,8%, alíquota de exemplo da calculadora (a legal de 2027 é 10,4%) · IBS 0,05% + 0,05%', api: { CBS: 6779.87, IBS: 77.04 }, calc: () => { const t = ibscbs(77044, { cbs: 8.8, ibsUf: 0.05, ibsMun: 0.05 }); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
+    { desc: 'IBS/CBS · base 94.000,00 · alíquotas de exemplo da calculadora (8,8% + 8,85% + 8,85%), não alíquotas legais', api: { CBS: 8272.00, IBS: 16638.00 }, calc: () => { const t = ibscbs(94000, { cbs: 8.8, ibsUf: 8.85, ibsMun: 8.85 }); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
+    { desc: 'IBS/CBS · maca clínica · cClassTrib 200030 · redução de 60% · base 18.000,00 · alíquotas de exemplo', api: { CBS: 633.60, IBS: 1274.40 }, calc: () => { const t = ibscbs(18000, { cbs: 8.8, ibsUf: 8.85, ibsMun: 8.85 }, 60); return { CBS: t.cbs.v, IBS: t.vIBS }; } },
     { desc: 'IBS/CBS · empate para o par · base 25,00 · CBS 0,9%', api: { CBS: 0.22 }, calc: () => ({ CBS: ibscbs(25, { cbs: 0.9, ibsUf: 0, ibsMun: 0 }).cbs.v }) },
     { desc: 'Simples · Anexo II · faturamento R$ 720.000 (faixa 3) · PGDAS março/2027', api: { pCBSSN: 1.1184, pIBSSN: 0.0121 }, pp: true, calc: () => { const d = das('II', 720000), t = partilha(d, 2027); return { pCBSSN: rhe(d.efetiva * t.cbs / 100, 4), pIBSSN: rhe(d.efetiva * t.ibs / 100, 4) }; } },
     { desc: 'Simples · Anexo I · faturamento R$ 720.000 (faixa 3) · PGDAS março/2027', api: { pCBSSN: 1.1612, pIBSSN: 0.0129 }, pp: true, calc: () => { const d = das('I', 720000), t = partilha(d, 2027); return { pCBSSN: rhe(d.efetiva * t.cbs / 100, 4), pIBSSN: rhe(d.efetiva * t.ibs / 100, 4) }; } },
@@ -1977,7 +2227,55 @@ Como responder:
     const f = x => c.pp ? pp(x, 4) : brl(x);
     return `<div><div><div>${esc(c.desc)}</div><div class="vals">${Object.keys(c.api).map(k => `${k}: oficial ${f(c.api[k])} · simulador ${f(v[k])}`).join('<br>')}</div></div>${bate ? '<span class="etiqueta ok">confere</span>' : '<span class="etiqueta perigo">diverge</span>'}</div>`;
   }).join('');
-  $('conf-status').innerHTML = ok === CASOS.length ? `<span class="etiqueta ok md">${ok} de ${CASOS.length} conferem</span>` : '<span class="etiqueta perigo md">Há divergência</span>';
+  $('conf-status').innerHTML = ok === CASOS.length ? `<span class="etiqueta ok md">${ok} de ${CASOS.length} contas conferem</span>` : '<span class="etiqueta perigo md">Há divergência</span>';
+
+  // Premissas legais: fonte, data e situação de cada alíquota, e verificação de que o motor aplica essas regras.
+  const LINK = {
+    lc214: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm',
+    res61: 'https://legis.senado.leg.br/norma/44612226/publicacao/44616287',
+    cgsn: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo',
+    entenda: 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda/entenda-a-reforma-tributaria-do-consumo',
+    faz24: 'https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/apresentacoes/2024/abril/2024-04-24_Regulamentacao-da-Reforma-Tributaria.pdf',
+  };
+  const lk = (k, txt) => `<a class="fonte-link" href="${LINK[k]}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
+  const PREM = [
+    ['CBS em 2026', '0,9%', 'legal', `${lk('lc214', 'LC 214/2025')}, art. 346. Ano de teste, compensável com PIS/Cofins.`, '2026'],
+    ['IBS em 2026', '0,1% estadual', 'legal', `${lk('lc214', 'LC 214/2025')}, art. 343.`, '2026'],
+    ['CBS de referência', '10,5%', 'legal', `${lk('res61', 'Resolução do Senado Federal nº 61, de 10/12/2026')}, art. 1º (DOU de 11/12/2026). Vale só para 2027.`, 'exercício de 2027'],
+    ['CBS nas operações comuns', '10,4%', 'legal', `${lk('lc214', 'LC 214/2025')}, art. 347: referência menos 0,1 ponto percentual em 2027 e 2028; nas operações com redução, a diferença é proporcional (§1º, I).`, '2027'],
+    ['IBS', '0,05% estadual + 0,05% municipal', 'legal', `${lk('lc214', 'LC 214/2025')}, art. 344.`, '2027 e 2028'],
+    ['CBS em 2028', '10,4% (10,5% − 0,1)', 'projecao', 'Modelo: repete a referência de 2027. A de 2028 ainda não foi fixada.', 'premissa de dez/2026'],
+    ['CBS de 2029 a 2033', '10,5%', 'projecao', 'Modelo: repete a referência de 2027.', 'premissa de dez/2026'],
+    ['IBS cheio', '17,7% (8,85% + 8,85%)', 'estimativa', `Estimativa do ${lk('faz24', 'Ministério da Fazenda de abril de 2024')}, mantida como hipótese. As alíquotas de referência do IBS de 2029 em diante serão fixadas para preservar a receita de estados e municípios (LC 214, arts. 361 a 364). A divisão igual entre estadual e municipal é só do modelo e não muda o total.`, 'estimativa de abr/2024'],
+    ['Transição de 2029 a 2032', 'IBS 10%, 20%, 30%, 40% da cheia; ICMS 90%, 80%, 70%, 60%', 'projecao', 'Redução do ICMS pela EC 132/2023 (ADCT, art. 128). Aplicar as frações à alíquota cheia do IBS é simplificação do modelo.', '2029 a 2032'],
+    ['Estimativa antiga', 'CBS 8,8% + IBS 17,7% = 26,5%', 'antiga', `${lk('faz24', 'Ministério da Fazenda, abril de 2024')}. Só no cenário de comparação histórica; não é alíquota oficial.`, 'abr/2024'],
+    ['Partilha do DAS', 'Anexo II: CBS 13,85% e IBS 0,15% · Anexo I: 15,33% e 0,17%', 'legal', 'LC 123/2006, Anexos, com a redação da LC 214/2025; conferida com o PGDAS de teste da Receita.', '2027 e 2028'],
+    ['Partilha do DAS', 'IBS assume 10% a 100% da fatia do ICMS', 'estimativa', 'Modelo.', '2029 a 2033'],
+    ['Opção pelo Simples híbrido', 'Por semestre. Jan–jun/2027: prazo até 30/10/2026. Jul–dez/2027: março de 2027', 'conferir', `${lk('cgsn', 'CGSN, notícia da Receita Federal (ago/2026)')}. Regra geral da LC 123, art. 13, §§10 e 11, com a redação da LC 214: opção irretratável por semestre, nos meses de setembro e abril anteriores.`, '2027'],
+  ];
+  $('tab-premissas').innerHTML = '<thead><tr><th>Premissa</th><th>Valor</th><th>Situação</th><th>Fonte</th><th>Vigência</th></tr></thead><tbody>' +
+    PREM.map(([a, v, st, f, vg]) => `<tr><td>${esc(a)}</td><td class="num">${esc(v)}</td><td>${STATUS_ET(st)}</td><td>${f}</td><td>${esc(vg)}</td></tr>`).join('') + '</tbody>';
+  const pL = c => ({ icms: 0, pc: 0, ...premissas({ cenario: c, cbsProj: 12, ibsUf: 9, ibsMun: 9 }) });
+  const rL = (t, c = 'atual') => regras(t, pL(c));
+  const simB = simular({ ...PADRAO, atual: 'presumido' }), bOk = x => x.trib.vBC === rhe(x.P - x.icms - x.pc, 2);
+  const smS = simular({ ...PADRAO }), a27 = smS.sn && !smS.sn.fora ? smS.sn.anos[1] : null, ckT = ENGINE.checkup({ ...PADRAO });
+  const CHK = [
+    ['2026: CBS 0,9% e IBS estadual 0,1%', () => { const r = rL(2026); return r.cbs === 0.9 && r.ibsUf === 0.1 && r.ibsMun === 0; }],
+    ['2027: CBS 10,4% = referência de 10,5% − 0,1 ponto', () => rL(2027).cbs === 10.4],
+    ['2027: IBS 0,05% estadual + 0,05% municipal', () => { const r = rL(2027); return r.ibsUf === 0.05 && r.ibsMun === 0.05; }],
+    ['2027, mobiliário médico com redução de 60%: CBS efetiva de 4,16%', () => ibscbs(100, rL(2027), 60).cbs.pEf === 4.16],
+    ['2028: IBS 0,05% + 0,05% e CBS marcada como projeção', () => { const r = rL(2028); return r.ibsUf === 0.05 && r.ibsMun === 0.05 && r.status === 'parcial'; }],
+    ['2029 a 2033: marcados como projeção do modelo', () => [2029, 2030, 2031, 2032, 2033].every(t => rL(t).status === 'projecao')],
+    ['Estimativa de 2024 marcada como antiga em todos os anos a partir de 2027', () => [2027, 2028, 2029, 2033].every(t => rL(t, 'antiga').status === 'antiga')],
+    ['Personalizar não altera 2026 nem 2027', () => rL(2027, 'manual').cbs === 10.4 && rL(2026, 'manual').cbs === 0.9],
+    ['Base de 2026 = receita − ICMS − PIS/Cofins (art. 12, §2º, V)', () => bOk(simB.pres.anos[0].pf) && simB.pres.anos[0].pf.pc > 0],
+    ['Base de 2027 = receita − ICMS, sem PIS/Cofins', () => bOk(simB.pres.anos[1].pf) && simB.pres.anos[1].pf.pc === 0],
+    ['Simples em 2027: 1º semestre fixo, híbrido só no 2º', () => { if (!a27) return true; const c = smS.comp[1].op.find(o => o.id === 'hb'), w = PADRAO.mix / 100, bl = x => w * x.pj.lucro + (1 - w) * x.pf.lucro; return Math.abs(c.lucro - (bl(a27.sn) + bl(a27.hb)) / 2) < 0.01; }],
+    ['Check-up: total = soma dos valores exibidos', () => ckT.total === ckT.ap.filter(x => x.sem === 'verde' && x.ganho > 0).reduce((s2, x) => s2 + x.ganho, 0)],
+  ];
+  let okL = 0;
+  $('conf-leg').innerHTML = CHK.map(([d, f]) => { let b = false; try { b = f(); } catch (e) { b = false; } if (b) okL++; return `<div><div>${esc(d)}</div>${b ? '<span class="etiqueta ok">aplicada</span>' : '<span class="etiqueta perigo">diverge</span>'}</div>`; }).join('');
+  $('leg-status').innerHTML = okL === CHK.length ? `<span class="etiqueta ok md">${okL} de ${CHK.length} regras aplicadas</span>` : '<span class="etiqueta perigo md">Há divergência</span>';
 
   atualizar();
 })();
