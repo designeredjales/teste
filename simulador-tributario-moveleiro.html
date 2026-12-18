@@ -359,7 +359,7 @@ details.aliq .campos { margin-top: 10px; }
             <label for="tipo">Tipo de produto (regime regular)</label>
             <select id="tipo">
               <option value="movel">Móveis planejados e estofados</option>
-              <option value="clinico">Mobiliário clínico (redução de 60%)</option>
+              <option value="clinico">Mobiliário médico, NCM 9402.90 (redução de 60%)</option>
               <option value="acess">Acessibilidade PcD (redução de 100%)</option>
             </select>
             <small id="tipo-info"></small>
@@ -503,7 +503,7 @@ details.aliq .campos { margin-top: 10px; }
             <div class="field"><label for="qEmpresa">Empresa</label><input type="text" id="qEmpresa" class="txt" autocomplete="off"></div>
             <div class="field"><label for="qUf">Estado da fábrica</label><select id="qUf"><option value="AC">AC</option><option value="AL">AL</option><option value="AM">AM</option><option value="AP">AP</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MG">MG</option><option value="MS">MS</option><option value="MT">MT</option><option value="PA">PA</option><option value="PB">PB</option><option value="PE">PE</option><option value="PI">PI</option><option value="PR">PR</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RO">RO</option><option value="RR">RR</option><option value="RS">RS</option><option value="SC">SC</option><option value="SE">SE</option><option value="SP">SP</option><option value="TO">TO</option></select></div>
             <div class="field"><label for="qResp">Responsável pelo diagnóstico</label><input type="text" id="qResp" class="txt" autocomplete="off"></div>
-            <div class="field" data-campo="qClin"><label for="qClin">Faturamento com mobiliário clínico</label><div class="inp"><input id="qClin" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div></div>
+            <div class="field" data-campo="qClin"><label for="qClin">Faturamento com mobiliário médico (macas, mesas de exame)</label><div class="inp"><input id="qClin" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div></div>
             <div class="field" data-campo="qAcess"><label for="qAcess">Faturamento com acessibilidade PcD</label><div class="inp"><input id="qAcess" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div></div>
             <div class="field" data-campo="qFornSN"><label for="qFornSN">Insumos comprados de fornecedor do Simples</label><div class="inp"><input id="qFornSN" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div></div>
             <div class="field" data-campo="qCarteira"><label for="qCarteira">Contratos assinados com entrega em 2027</label><div class="inp"><span class="un">R$</span><input id="qCarteira" inputmode="decimal" autocomplete="off"></div></div>
@@ -694,7 +694,7 @@ const ENGINE = (() => {
   // Regime regular
   const TIPOS = {
     movel:   { red: 0,   credito: true,  info: 'NCM 9401/9403 · cClassTrib 000001 · tributação integral' },
-    clinico: { red: 60,  credito: true,  info: 'NCM 9402.90 · cClassTrib 200030 · Anexo IV · redução de 60%. No Simples, sem redução no modelo.' },
+    clinico: { red: 60,  credito: true,  info: 'NCM 9402.90 · cClassTrib 200030 · Anexo IV · redução de 60%. Só móveis feitos para uso médico (maca, mesa de exame, cama hospitalar); recepção, balcão e armários de clínica são NCM 9403, com alíquota cheia. No Simples, sem redução no modelo.' },
     acess:   { red: 100, credito: false, info: 'NCM 8302.41 · cClassTrib 200007 · Anexo XIII · redução de 100%. No Simples, sem redução no modelo.' },
   };
   const pcRegime = rg => rg === 'real' ? 9.25 : 3.65;
@@ -924,7 +924,7 @@ const ENGINE = (() => {
         const f = rec === 'hb' ? 1 : 1 - i, g = 1 + k27 * f;
         add({ id: 'nicho', aplica: true, sem: 'verde', valida: 'Contador', titulo: tNicho,
           ganho: inp.rbt * (pcl * k27 * 0.6 * f + pac * k27 * f) / g,
-          porque: `${P(pcl + pac)} do faturamento vem de mobiliário clínico ou de acessibilidade, que têm redução de 60% (NCM 9402.90, cClassTrib 200030) e de 100% (NCM 8302.41, cClassTrib 200007). Classificados corretamente, pagam menos IBS/CBS ao mesmo preço; o ganho cresce até 2033. Classificar móvel comum nesses códigos é ilegal: a Calculadora da Receita rejeita a combinação (erro REG-011).`,
+          porque: `${P(pcl + pac)} do faturamento vem de mobiliário clínico ou de acessibilidade, que têm redução de 60% (NCM 9402.90, cClassTrib 200030; 100% quando vendido a órgão público ou entidade de saúde imune, cClassTrib 200005) e de 100% (NCM 8302.41, cClassTrib 200007). Recepção, balcão e armários de clínica são NCM 9403 e pagam alíquota cheia. Classificados corretamente, pagam menos IBS/CBS ao mesmo preço; o ganho cresce até 2033. Classificar móvel comum nesses códigos é ilegal: a Calculadora da Receita rejeita a combinação (erro REG-011).`,
           passos: ['Conferir NCM e cClassTrib de cada item vendido nesses nichos', 'Validar o XML da nota antes de emitir', 'Guardar a documentação do uso clínico ou de acessibilidade'] });
       } else add({ id: 'nicho', aplica: true, sem: 'amarelo', valida: 'Contador', titulo: tNicho,
         porque: `${P(pcl + pac)} do faturamento vem de mobiliário clínico ou de acessibilidade. No regime regular e no híbrido, esses itens têm redução de 60% e de 100% no IBS/CBS; no Simples puro, o efeito dentro do DAS precisa ser confirmado com o contador.`,
@@ -1693,7 +1693,7 @@ Como responder:
     q('Fornecedor', `ICMS ${numFmt(est.icmsF, 'pct')}%, PIS/Cofins ${numFmt(est.pcF, 'pct')}%`);
     q('Alíquotas cheias usadas', `CBS ${numFmt(est.cbs, 'pct')}%, IBS ${numFmt(est.ibsUf, 'pct')}% + ${numFmt(est.ibsMun, 'pct')}%`);
     L.push('Respostas do Check-up:');
-    q('Faturamento com mobiliário clínico', `${numFmt(est.qClin, 'pct')}%`); q('Faturamento com acessibilidade', `${numFmt(est.qAcess, 'pct')}%`);
+    q('Faturamento com mobiliário médico', `${numFmt(est.qClin, 'pct')}%`); q('Faturamento com acessibilidade', `${numFmt(est.qAcess, 'pct')}%`);
     q('Insumos de fornecedor do Simples', `${numFmt(est.qFornSN, 'pct')}%`); q('Contratos com entrega em 2027', brl0(est.qCarteira));
     q('Máquinas a comprar em 24 meses', brl0(est.qMaq)); q('Turnos de operação', `${est.qTurnos}`); q('Maior retirada mensal de um sócio', brl0(est.qRetirada));
     q('Desoneração da folha', { sim: 'usa', nao: 'não usa', naosei: 'não sabe' }[est.qCprb]);
