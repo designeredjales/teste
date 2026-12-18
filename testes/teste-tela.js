@@ -97,6 +97,40 @@ const chk = (d, c, extra) => { if (c) ok++; else falhas.push(d + (extra !== unde
   chk('opção do 1º semestre muda o Check-up', antes !== depois || tit.some(t => /Manter o Simples híbrido|Voltar ao Simples puro/.test(t)), { antes, depois });
   await p.click('#hbS1 button[data-v="nao"]'); await p.waitForTimeout(150);
 
+  // 4b. Os dois estados do 1º semestre: prazos, Comparar, aba Simples, Check-up e relatório coerentes
+  const estado = async () => {
+    const r = {};
+    await aba(p, 'checkup');
+    r.prazo = await txt(p, '#prazo-info'); r.resumo = await txt(p, '#ck-resumo'); r.rel = await txt(p, '#relatorio');
+    r.alav = await p.$$eval('#alavancas article', as => as.map(a => a.innerText));
+    await aba(p, 'comparar'); await p.evaluate(() => { const b = document.querySelector('#linha-tempo button[data-ano="2027"]'); if (b) b.click(); }); await p.waitForTimeout(150);
+    r.comp = await txt(p, '#resumo'); r.rank = await txt(p, '.ranking');
+    await aba(p, 'simples'); r.simp = await txt(p, '#resumo');
+    return r;
+  };
+  const maqTxt = r => r.alav.find(a => /Máquinas/.test(a)) || '';
+  const regTxt = r => r.alav[0] || '';
+  const e0 = await estado();
+  chk('S1 puro: prazo-info oferece a opção de março', /pode optar pelo híbrido/.test(e0.prazo), e0.prazo);
+  chk('S1 puro: check-up diz opção de março', /opção pelo híbrido de 1º a 31 de março de 2027/.test(e0.resumo), e0.resumo);
+  chk('S1 puro: máquinas sem "janeiro" como data do crédito', !/Deixar para janeiro|Adiar para janeiro/.test(maqTxt(e0)) && /a partir de julho de 2027/.test(maqTxt(e0)), maqTxt(e0));
+  chk('S1 puro: máquinas mostram compras a partir de jul/2027', /compras a partir de jul\/2027/.test(maqTxt(e0)));
+  chk('S1 puro: relatório com a opção de março', /julho a dezembro: opção pelo híbrido de 1º a 31 de março/.test(e0.rel) && /compras a partir de jul\/2027/.test(e0.rel));
+  chk('S1 puro: Comparar explica as colunas', /pode optar pelo híbrido/.test(e0.comp) && /puro até junho, híbrido depois/.test(e0.rank), e0.comp);
+  chk('S1 puro: aba Simples com a opção de março', /opção pelo híbrido de 1º a 31 de março/.test(e0.simp));
+  await p.click('#hbS1 button[data-v="sim"]'); await p.waitForTimeout(200);
+  const e1 = await estado();
+  chk('S1 híbrido: prazo-info mostra continuidade', /continua, sem nova opção/.test(e1.prazo) && /só para quem não optou/.test(e1.prazo), e1.prazo);
+  chk('S1 híbrido: check-up mostra continuidade e não pede março', /continua sem nova opção/.test(e1.resumo) && !/opção pelo híbrido de 1º a 31/.test(e1.resumo), e1.resumo);
+  chk('S1 híbrido: alavanca de regime sem nova opção', /sem nova opção/.test(regTxt(e1)) && !/Fazer a opção pelo regime regular/.test(regTxt(e1)), regTxt(e1));
+  chk('S1 híbrido: máquinas com crédito desde janeiro', /compras a partir de jan\/2027/.test(maqTxt(e1)) && /Deixar para janeiro de 2027/.test(maqTxt(e1)));
+  chk('S1 híbrido: valores anuais, sem jul–dez', !e1.alav.some(a => /jul–dez/.test(a)) && /Alavancas verdes com valor anual/.test(await txt(p, '#ck-anual-txt') || 'Alavancas verdes com valor anual'));
+  chk('S1 híbrido: relatório com continuidade e sem pedir opção', /julho a dezembro: a opção pelo híbrido de janeiro a junho continua/.test(e1.rel) && !/Fazer a opção pelo regime regular/.test(e1.rel) && !/\(as que dependem do híbrido contam só julho/.test(e1.rel));
+  chk('S1 híbrido: Comparar explica as colunas', /continua em julho a dezembro sem nova opção/.test(e1.comp) && /híbrido o ano todo/.test(e1.rank), e1.comp);
+  chk('S1 híbrido: aba Simples com continuidade', /o híbrido continua sem nova opção/.test(e1.simp));
+  chk('S1: economia anual muda entre os estados', e0.rel !== e1.rel);
+  await p.click('#hbS1 button[data-v="nao"]'); await p.waitForTimeout(150);
+
   // 5. Base do art. 12 na DRE do Presumido
   await aba(p, 'presumido');
   chk('DRE mostra a base do art. 12', /Base de cálculo do IBS\/CBS \(art\. 12\)/.test(await p.content()));
@@ -106,7 +140,7 @@ const chk = (d, c, extra) => { if (c) ok++; else falhas.push(d + (extra !== unde
   chk('conferência matemática: todas as contas conferem', /7 de 7 contas conferem/.test(await txt(p, '#conf-status')), await txt(p, '#conf-status'));
   const leg = await txt(p, '#leg-status');
   chk('premissas legais: todas as regras aplicadas', /(\d+) de \1 regras aplicadas/.test(leg), leg);
-  chk('tabela de premissas com fontes', (await p.$$('#tab-premissas tbody tr')).length >= 14);
+  chk('tabela de premissas com fontes', (await p.$$('#tab-premissas tbody tr')).length >= 16);
 
   // 7. Assistente sem o Claude: indisponível e marcado no menu
   await aba(p, 'assistente');

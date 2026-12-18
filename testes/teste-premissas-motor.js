@@ -45,6 +45,48 @@ for (const v of [PADRAO, { ...PADRAO, atual: 'presumido', mix: 40 }, { ...PADRAO
   t(`total anual = soma exibida (${v.atual}, mix ${v.mix})`, ck.total === somaG && ck.ap.every(x => x.ganho == null || Number.isInteger(x.ganho)));
   t(`regime 2027 sem "híbrido em 2027" para o ano todo (${v.atual}, S1 ${v.hbS1})`, !/híbrido em 2027/.test(ck.ap.find(x => x.id === 'regime').titulo));
 }
+// Dois estados do 1º semestre de 2027 no Simples: recomendações, prazos, valores e máquinas coerentes
+const reg = c => c.ap.find(x => x.id === 'regime'), maq = c => c.ap.find(x => x.id === 'maq');
+const somaP = c => c.ap.filter(x => x.sem !== 'vermelho' && x.pontual > 0).reduce((s, x) => s + x.pontual, 0);
+const jan = /janeiro de 2027/;
+{ // S1 = Simples puro, recomendação híbrido em julho
+  const c = E.checkup(PADRAO), r = reg(c), m = maq(c);
+  t('S1 puro: pede a opção de março (opta)', c.s2acao === 'opta' && r.passos.some(p => /1º e 31 de março de 2027/.test(p)));
+  t('S1 puro: créditos contam só jul–dez', c.per27 === 's2' && c.ap.filter(x => ['nicho', 'forn', 'despesas', 'frota', 'contrato'].includes(x.id) && x.sem === 'verde').every(x => x.periodo === 's2'));
+  t('S1 puro: máquinas com crédito só a partir de julho', m.desde === 'jul/2027' && /a partir de julho de 2027/.test(m.porque));
+  t('S1 puro: máquinas não sugerem janeiro para o crédito', !m.passos.some(p => /janeiro/.test(p)) && /comprar em janeiro não dá esse crédito/.test(m.porque) && !/Adiar para janeiro|esperar janeiro de 2027/.test(m.porque));
+  t('S1 puro: nenhuma alavanca manda adiar para janeiro', !c.ap.some(x => x.passos.some(p => /(Adiar|Deixar) para janeiro/.test(p))));
+  t('S1 puro: pontual = soma exibida (máquinas inteiras + carteira metade)', c.pontual === somaP(c) && m.pontual === 11403);
+}
+{ // S1 = híbrido: continua em julho sem nova opção
+  const c = E.checkup({ ...PADRAO, hbS1: 'sim' }), r = reg(c), m = maq(c);
+  t('S1 híbrido: continuidade, sem pedir nova opção', c.s2acao === 'continua' && !r.passos.some(p => /^Fazer a opção/.test(p)) && /sem nova opção/.test(r.titulo) && /continua em julho a dezembro sem nova opção/.test(r.porque));
+  t('S1 híbrido: março só para quem não optou', /só para quem não optou no 1º semestre/.test(r.porque) && !/com opção de 1º a 31 de março/.test(r.porque));
+  t('S1 híbrido: créditos no ano todo (sem metade)', c.per27 === null && c.fAno === 1 && c.ap.every(x => !x.periodo));
+  t('S1 híbrido: máquinas com crédito desde janeiro', m.desde === 'jan/2027' && m.passos.some(p => /janeiro de 2027/.test(p)));
+  t('S1 híbrido: totais = somas exibidas', c.total === c.ap.filter(x => x.sem === 'verde' && x.ganho > 0).reduce((s, x) => s + x.ganho, 0) && c.pontual === somaP(c));
+  const c0 = E.checkup(PADRAO), d = id => [c0, c].map(k => k.ap.find(x => x.id === id).ganho);
+  t('S1 híbrido: crédito anual = dobro do semestral (±1 de arredondamento)', ['despesas', 'nicho', 'forn', 'frota'].every(id => { const [a, b] = d(id); return Math.abs(b - 2 * a) <= 1; }));
+}
+{ // S1 = híbrido, recomendação voltar ao Simples puro em julho
+  const c = E.checkup({ ...PADRAO, hbS1: 'sim', mix: 10 }), r = reg(c), m = maq(c);
+  t('S1 híbrido → puro: exige renúncia, prazo a confirmar', c.rec === 'sn' && c.s2acao === 'renuncia' && r.passos.some(p => /^Renunciar/.test(p)) && /confirme a data com o contador/.test(r.porque));
+  t('S1 híbrido → puro: créditos só jan–jun', c.per27 === 's1' && c.ap.filter(x => ['nicho', 'forn', 'despesas', 'frota', 'contrato'].includes(x.id) && x.sem === 'verde').every(x => x.periodo === 's1'));
+  t('S1 híbrido → puro: máquinas só até junho, fora do total', m.sem === 'amarelo' && /até jun\/2027 · fora do total/.test(m.rotulo) && m.pontual == null);
+}
+{ // S1 = Simples puro, recomendação seguir no puro
+  const c = E.checkup({ ...PADRAO, mix: 10 }), r = reg(c), m = maq(c);
+  t('S1 puro → puro: nenhuma ação em março', c.s2acao === 'nada' && /basta não fazer a opção de março/.test(r.porque));
+  t('S1 puro → puro: máquinas sem promessa de janeiro', m.sem === 'amarelo' && !/esperar janeiro/.test(m.porque) && /a partir de julho de 2027/.test(m.porque));
+}
+{ // Fora do Simples: janeiro só onde faz sentido
+  const cp = E.checkup({ ...PADRAO, atual: 'presumido', mix: 70, rbt: 6000000 }), mp = maq(cp);
+  t('Presumido/Real: crédito desde janeiro', !mp || (mp.desde === 'jan/2027'));
+  const cr = E.checkup({ ...PADRAO, atual: 'real', rbt: 6000000, qBens: 900000 }), mr = maq(cr);
+  t('Real hoje: não manda adiar (já credita PIS/Cofins)', !mr || !mr.passos.some(p => /janeiro/.test(p)));
+  const cs = E.checkup({ ...PADRAO, atual: 'presumido', mix: 40 }), rs = reg(cs);
+  t('Presumido → Simples: sem passos de renúncia ao híbrido', !rs.passos.some(p => /Renunciar/.test(p)) && /15\/10\/2026/.test(rs.porque));
+}
 const ck = E.checkup(PADRAO);
 console.log('Check-up padrão:', { total: ck.total, pontual: ck.pontual, credCliente: ck.credCliente, emJogo: ck.emJogo, rec: ck.rec, regime: ck.ap.find(x => x.id === 'regime').titulo });
 console.log(ck.ap.map(x => `${x.sem} ${x.titulo}: ganho ${x.ganho} pontual ${x.pontual} cred ${x.credCliente} jogo ${x.emJogo} ${x.rotulo || ''}`).join('\n'));
