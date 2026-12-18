@@ -276,12 +276,19 @@ button.sm { padding: 4px 10px; font-size: 13px; }
 .cls details p { font-size: 12.5px; white-space: pre-wrap; margin-top: 6px; color: var(--muted); }
 .valor-sim { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .valor-sim .inp { width: 200px; }
+.calc-ano { border-top: 1px solid var(--line); padding-top: 10px; }
+.calc-ano summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 600; }
+.calc-ano .campos { margin: 10px 0; }
+.calc-ano .faixa { flex-wrap: wrap; gap: 6px 12px; }
+details.aliq > summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+details.aliq > summary h2 { display: inline; }
+details.aliq[open] > summary { margin-bottom: 10px; }
+details.aliq .campos { margin-top: 10px; }
 .relatorio { margin: 0; white-space: pre-wrap; font: 12.5px/1.55 var(--font-mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; overflow-x: auto; max-width: 100%; }
 </style>
 <style>html, body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
 </head>
 <body>
-
 <div class="wrap">
   <header class="topo">
     <svg class="mark" viewBox="146 56 566 458" role="img" aria-label="Diâmetro">
@@ -365,7 +372,7 @@ button.sm { padding: 4px 10px; font-size: 13px; }
             <label for="enc">INSS patronal</label>
             <div class="inp"><input id="enc" inputmode="decimal" autocomplete="off"><span class="un dir">% MO</span></div>
           </div>
-          <div class="field full" data-abas="checkup assistente comparar presumido real"><small>INSS patronal, RAT e terceiros fora do Simples, em % do custo da mão de obra (no Simples, Anexos I e II, está no DAS).</small></div>
+          <div class="field full" data-abas="checkup assistente comparar presumido real"><small>ICMS na venda: a alíquota que sai na sua nota de venda de móveis (em SP e MG, a geral é 18%). INSS patronal: INSS, RAT e terceiros fora do Simples, em % do custo da mão de obra; se não souber, deixe 20%. No Simples (Anexos I e II), já está no DAS.</small></div>
           <div class="field full">
             <label for="mix">Vendas para empresas (PJ)</label>
             <div class="faixa"><input type="range" id="mix" min="0" max="100" step="5"><output id="mix-out" for="mix" class="mono">0%</output></div>
@@ -376,16 +383,18 @@ button.sm { padding: 4px 10px; font-size: 13px; }
 
       <section class="card">
         <header><h2>Projeto típico</h2></header>
+        <p class="small muted">É um projeto médio da empresa, como uma cozinha planejada de valor comum. Informe quanto esse projeto custa: o simulador forma o preço com os custos e a margem e multiplica pelos projetos do ano para chegar aos valores anuais.</p>
+        <div class="info" id="proj-info"></div>
         <div class="campos">
           <div class="field full" data-campo="ins">
-            <label for="ins">Insumos, pelo preço pago hoje</label>
+            <label for="ins">Material do projeto</label>
             <div class="inp"><span class="un">R$</span><input id="ins" inputmode="decimal" autocomplete="off"></div>
-            <small>MDF, ferragens, fitas, vidros, com os impostos da nota. O simulador desconta o que cada regime recupera.</small>
+            <small>MDF, ferragens, fitas, vidros e acessórios, pelo valor da nota do fornecedor, com impostos. O simulador desconta o que cada regime recupera.</small>
           </div>
           <div class="field full" data-campo="mo">
-            <label for="mo">Mão de obra própria</label>
+            <label for="mo">Mão de obra própria do projeto</label>
             <div class="inp"><span class="un">R$</span><input id="mo" inputmode="decimal" autocomplete="off"></div>
-            <small>Salários, FGTS, férias e 13º, sem o INSS patronal.</small>
+            <small>A parte da folha (salários, FGTS, férias e 13º) gasta para produzir e instalar esse projeto, sem o INSS patronal.</small>
           </div>
           <div class="field full" data-campo="outros">
             <label for="outros">Outros custos sem crédito</label>
@@ -400,17 +409,39 @@ button.sm { padding: 4px 10px; font-size: 13px; }
             <label for="fix">Despesas fixas</label>
             <div class="inp"><input id="fix" inputmode="decimal" autocomplete="off"><span class="un dir">% fatur.</span></div>
           </div>
+          <div class="field full"><small>RT: o que vai para arquiteto ou vendedor, em % do contrato. Despesas fixas: aluguel, escritório, marketing e administrativo do mês, divididos pelo faturamento do mês.</small></div>
           <div class="field full" data-campo="m">
             <label for="m">Margem líquida hoje, no regime atual</label>
             <div class="inp"><input id="m" inputmode="decimal" autocomplete="off"><span class="un dir">% da receita</span></div>
-            <small>Depois de todos os tributos, IRPJ e CSLL inclusive. Forma o preço de mercado de 2026.</small>
+            <small>O que sobra depois de todos os custos e tributos, IRPJ e CSLL inclusive. Forma o preço de mercado de 2026.</small>
           </div>
+          <details class="full calc-ano">
+            <summary>Não sabe por projeto? Calcule pelos números do ano</summary>
+            <div class="campos">
+              <div class="field"><label for="anoMat">Material comprado no ano</label><div class="inp"><span class="un">R$</span><input id="anoMat" inputmode="decimal" autocomplete="off"></div></div>
+              <div class="field"><label for="anoMo">Folha de produção e montagem no ano</label><div class="inp"><span class="un">R$</span><input id="anoMo" inputmode="decimal" autocomplete="off"></div></div>
+              <div class="field"><label for="anoOutros">Outros custos sem crédito no ano</label><div class="inp"><span class="un">R$</span><input id="anoOutros" inputmode="decimal" autocomplete="off"></div></div>
+              <div class="field"><label for="anoProj">Projetos entregues no ano</label><div class="inp"><input id="anoProj" inputmode="decimal" autocomplete="off"><span class="un dir">projetos</span></div></div>
+            </div>
+            <div class="faixa"><button type="button" class="ghost sm" id="aplicar-ano">Dividir pelo número de projetos</button><span class="small muted" id="ano-msg" aria-live="polite"></span></div>
+          </details>
         </div>
       </section>
 
       <section class="card">
-        <header><h2>Compras e alíquotas</h2></header>
+        <header><h2>Compras</h2></header>
         <div class="campos">
+          <div class="field full">
+            <label for="fornPerfil">De quem a empresa mais compra MDF e ferragens</label>
+            <select id="fornPerfil">
+              <option value="grande">Fábrica ou grande distribuidor do mesmo estado</option>
+              <option value="inter12">Fábrica de outro estado, entre Sul e Sudeste</option>
+              <option value="inter7">Fábrica do Sul ou Sudeste, para quem está no Norte, Nordeste, Centro-Oeste ou ES</option>
+              <option value="presumido">Distribuidor de médio porte do mesmo estado</option>
+              <option value="manual">Informar os percentuais</option>
+            </select>
+            <small id="forn-info"></small>
+          </div>
           <div class="field" data-campo="icmsF">
             <label for="icmsF">ICMS do fornecedor</label>
             <div class="inp"><input id="icmsF" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
@@ -419,23 +450,33 @@ button.sm { padding: 4px 10px; font-size: 13px; }
             <label for="pcF">PIS/Cofins do fornecedor</label>
             <div class="inp"><input id="pcF" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
           </div>
-          <div class="field" data-campo="cbs">
-            <label for="cbs">CBS cheia</label>
-            <div class="inp"><input id="cbs" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
-          </div>
-          <div class="field" data-campo="ibsUf">
-            <label for="ibsUf">IBS estadual</label>
-            <div class="inp"><input id="ibsUf" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
-          </div>
-          <div class="field" data-campo="ibsMun">
-            <label for="ibsMun">IBS municipal</label>
-            <div class="inp"><input id="ibsMun" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
-          </div>
-          <div class="field">
-            <span class="rot">Total pleno</span>
-            <div class="inp"><input id="pleno" readonly tabindex="-1" aria-label="Alíquota plena total"><span class="un dir">%</span></div>
-          </div>
+          <div class="field full"><small>Como conferir: o ICMS aparece no DANFE da nota de compra, na coluna "Alíq. ICMS". Fábricas de MDF e grandes distribuidores costumam estar no Lucro Real (PIS/Cofins de 9,25%); distribuidores médios, no Presumido (3,65%). Compras de fornecedores do Simples entram no Check-up, numa pergunta própria.</small></div>
         </div>
+      </section>
+
+      <section class="card">
+        <details class="aliq">
+          <summary><h2>Alíquotas da reforma</h2><span class="small muted" id="aliq-resumo"></span></summary>
+          <p class="small muted">Estimativa oficial usada nos exemplos da Calculadora da Receita: CBS de 8,8% e IBS de 17,7%, somando 26,5% a partir de 2033. Mude só quando o Senado fixar as alíquotas de referência.</p>
+          <div class="campos">
+            <div class="field" data-campo="cbs">
+              <label for="cbs">CBS cheia</label>
+              <div class="inp"><input id="cbs" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
+            </div>
+            <div class="field" data-campo="ibsUf">
+              <label for="ibsUf">IBS estadual</label>
+              <div class="inp"><input id="ibsUf" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
+            </div>
+            <div class="field" data-campo="ibsMun">
+              <label for="ibsMun">IBS municipal</label>
+              <div class="inp"><input id="ibsMun" inputmode="decimal" autocomplete="off"><span class="un dir">%</span></div>
+            </div>
+            <div class="field">
+              <span class="rot">Total pleno</span>
+              <div class="inp"><input id="pleno" readonly tabindex="-1" aria-label="Alíquota plena total"><span class="un dir">%</span></div>
+            </div>
+          </div>
+        </details>
       </section>
 
       <section class="card" data-abas="comparar presumido real simples">
@@ -1135,7 +1176,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     qEmpresa: 'Marcenaria Exemplo', qUf: 'SP', qResp: '', qClin: 10, qAcess: 0, qFornSN: 20, qCarteira: 150000, qMaq: 120000, qRetirada: 30000,
     qCprb: 'naosei', qImovel: 'socio', qSeparar: 'nao',
     qFolha: 36000, qRat: '3', qFap: 1, qDespPJ: 15000, qMontagem: 'mei', qPejot: 'avaliando',
-    qVeicOp: 3, qGastoFrota: 6000, qVeicSocio: 2, qBens: 800000, qEntrega: 'propria', qFrete: 0, qTurnos: '1', qMontAut: 'sim', ctxExtra: '',
+    qVeicOp: 3, qGastoFrota: 6000, qVeicSocio: 2, qBens: 800000, qEntrega: 'propria', qFrete: 0, qTurnos: '1', qMontAut: 'sim', ctxExtra: '', fornPerfil: 'grande',
   };
   const NUM = {
     rbt: { tipo: 'brl', max: 1e10 }, icms: { tipo: 'pct', max: 40 }, enc: { tipo: 'pct', max: 60 },
@@ -1187,10 +1228,35 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
         return;
       }
       if (msg) msg.remove();
-      est[id] = v; atualizar();
+      est[id] = v;
+      if ((id === 'icmsF' || id === 'pcF') && est.fornPerfil !== 'manual') { est.fornPerfil = 'manual'; $('fornPerfil').value = 'manual'; }
+      atualizar();
     });
     el.addEventListener('blur', () => { campo.classList.remove('erro'); const msg = campo.querySelector('.msg'); if (msg) msg.remove(); el.value = numFmt(est[id], cfg.tipo); });
   }
+  const FORN = {
+    grande: [18, 9.25, 'ICMS de 18% (alíquota geral de SP e MG; confira a do seu estado na nota) e PIS/Cofins de 9,25%, de fornecedor no Lucro Real.'],
+    inter12: [12, 9.25, 'ICMS interestadual de 12% e PIS/Cofins de 9,25%, de fornecedor no Lucro Real.'],
+    inter7: [7, 9.25, 'ICMS interestadual de 7% e PIS/Cofins de 9,25%, de fornecedor no Lucro Real.'],
+    presumido: [18, 3.65, 'ICMS de 18% (confira a do seu estado) e PIS/Cofins de 3,65%, de fornecedor no Lucro Presumido.'],
+    manual: [null, null, 'Percentuais informados abaixo.'],
+  };
+  $('fornPerfil').value = est.fornPerfil;
+  $('fornPerfil').addEventListener('change', e => {
+    est.fornPerfil = e.target.value;
+    const [i, p] = FORN[est.fornPerfil];
+    if (i != null) { est.icmsF = i; est.pcF = p; $('icmsF').value = numFmt(i, 'pct'); $('pcF').value = numFmt(p, 'pct'); }
+    atualizar();
+  });
+  $('aplicar-ano').addEventListener('click', () => {
+    const proj = lerNumero($('anoProj').value);
+    if (!(proj >= 1)) { $('ano-msg').textContent = 'Informe quantos projetos foram entregues no ano.'; return; }
+    const mapa = [['anoMat', 'ins'], ['anoMo', 'mo'], ['anoOutros', 'outros']];
+    let n = 0;
+    for (const [de, para] of mapa) { const v = lerNumero($(de).value); if (Number.isFinite(v) && v >= 0) { est[para] = rhe(v / proj, 2); $(para).value = numFmt(est[para], 'brl'); n++; } }
+    $('ano-msg').textContent = n ? `Valores por projeto preenchidos (${n} de 3).` : 'Preencha ao menos um valor do ano.';
+    atualizar();
+  });
   $('tipo').value = est.tipo;
   $('tipo').addEventListener('change', e => { est.tipo = e.target.value; atualizar(); });
   $('mix').value = est.mix;
@@ -1210,7 +1276,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   $('restaurar').addEventListener('click', () => {
     est = { ...PADRAO };
     for (const [id, cfg] of Object.entries(NUM)) { $(id).value = numFmt(est[id], cfg.tipo); const c = $(id).closest('.field'); c.classList.remove('erro'); const mm = c.querySelector('.msg'); if (mm) mm.remove(); }
-    $('tipo').value = est.tipo; $('mix').value = est.mix; preencherQ(); $('ctxExtra').value = est.ctxExtra; atualizar();
+    $('tipo').value = est.tipo; $('mix').value = est.mix; preencherQ(); $('ctxExtra').value = est.ctxExtra; $('fornPerfil').value = est.fornPerfil; atualizar();
   });
   const setAno = a => { est.ano = a; atualizar(); };
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ABAS.includes(h)) { aba = h; atualizar(); } });
@@ -1303,6 +1369,8 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     document.querySelectorAll('[data-abas]').forEach(e => { e.hidden = !e.dataset.abas.split(' ').includes(aba); });
     $('mix-out').textContent = est.mix + '%';
     $('pleno').value = numFmt(rhe(est.cbs + est.ibsUf + est.ibsMun, 4), 'pct');
+    $('aliq-resumo').textContent = `CBS ${numFmt(est.cbs, 'pct')}% + IBS ${numFmt(rhe(est.ibsUf + est.ibsMun, 4), 'pct')}% = ${numFmt(rhe(est.cbs + est.ibsUf + est.ibsMun, 4), 'pct')}%`;
+    $('forn-info').textContent = FORN[est.fornPerfil] ? FORN[est.fornPerfil][2] : '';
     $('tipo-info').textContent = TIPOS[est.tipo].info;
     $('lente-info').textContent = merc
       ? 'O cliente PF paga o mesmo contrato de 2026 e o PJ, o mesmo custo efetivo. Compara quanto sobra de lucro.'
@@ -1314,13 +1382,14 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
 
     const sim = simular(est);
     if (sim.erro) {
-      $('erro').textContent = sim.erro; $('erro').hidden = false; $('preco-info').innerHTML = '';
+      $('erro').textContent = sim.erro; $('erro').hidden = false; $('preco-info').innerHTML = ''; $('proj-info').innerHTML = '';
       document.querySelectorAll('.vista').forEach(e => e.style.opacity = .35);
       return;
     }
     $('erro').hidden = true;
     document.querySelectorAll('.vista').forEach(e => e.style.opacity = '');
     ultimo = sim;
+    { const N = est.rbt / sim.V; $('proj-info').innerHTML = `<span>Preço desse projeto em 2026: <b>${brl(sim.V)}</b></span><span>Cerca de <b>${N.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}</b> projetos por ano (faturamento anual ÷ preço do projeto).</span>` + (N < 3 || N > 3000 ? '<span><b>Confira:</b> o faturamento anual e os custos do projeto parecem estar em escalas diferentes.</span>' : ''); }
     $('preco-info').innerHTML = `<span>Preço de mercado em 2026: <b>${brl(sim.V)}</b></span><span>Formado no ${esc(NOME[est.atual])} com margem líquida de ${numFmt(est.m, 'pct')}%.</span>`;
     if (aba === 'checkup') renderCheckup();
     else if (aba === 'assistente') { /* conversa renderizada sob demanda */ }
