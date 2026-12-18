@@ -55,8 +55,10 @@ const chk = (d, c, extra) => { if (c) ok++; else falhas.push(d + (extra !== unde
   chk('recomendação de regime fala em 2º semestre', await p.$$eval('#alavancas h3', hs => hs.some(h => /2º semestre de 2027/.test(h.textContent))));
   chk('linha "Depende de" presente', (await p.$$('#alavancas .depende')).length > 0);
   const prazo = await txt(p, '#prazo-info');
-  chk('prazo de jan–jun encerrado em 30/10/2026', /encerrado em 30\/10\/2026/.test(prazo), prazo);
-  chk('opção de jul–dez em março de 2027', /março de 2027/.test(prazo), prazo);
+  chk('prazo de jan–jun encerrado em 30/10/2026', /encerrada em 30\/10\/2026/.test(prazo), prazo);
+  chk('cancelamento de jan–jun até 20/12/2026', /20\/12\/2026/.test(prazo), prazo);
+  chk('opção de jul–dez de 1º a 31 de março de 2027', /31 de março de 2027/.test(prazo), prazo);
+  chk('fonte dos prazos: Resolução CGSN nº 194/2026', /CGSN nº 194\/2026/.test(prazo), prazo);
   const rel = await txt(p, '#relatorio');
   chk('relatório marcado como DADOS FICTÍCIOS', /DADOS FICTÍCIOS/.test(rel));
   chk('relatório cita a Resolução do Senado nº 61/2026', /Resolução do Senado nº 61\/2026/.test(rel));
@@ -104,7 +106,7 @@ const chk = (d, c, extra) => { if (c) ok++; else falhas.push(d + (extra !== unde
   chk('conferência matemática: todas as contas conferem', /7 de 7 contas conferem/.test(await txt(p, '#conf-status')), await txt(p, '#conf-status'));
   const leg = await txt(p, '#leg-status');
   chk('premissas legais: todas as regras aplicadas', /(\d+) de \1 regras aplicadas/.test(leg), leg);
-  chk('tabela de premissas com fontes', (await p.$$('#tab-premissas tbody tr')).length >= 12);
+  chk('tabela de premissas com fontes', (await p.$$('#tab-premissas tbody tr')).length >= 14);
 
   // 7. Assistente sem o Claude: indisponível e marcado no menu
   await aba(p, 'assistente');

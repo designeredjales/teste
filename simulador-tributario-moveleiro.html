@@ -720,7 +720,7 @@ details.aliq .campos { margin-top: 10px; }
         <li><b>Preço de mercado × margem constante:</b> no preço de mercado, o cliente PF paga o mesmo contrato de 2026 e o cliente PJ tem o mesmo custo efetivo de 2026; compara-se o lucro. Na margem constante, cada regime ajusta o preço para manter a margem líquida; compara-se o custo do cliente.</li>
         <li><b>IRPJ e CSLL no Presumido:</b> presunção de 8% (IRPJ) e 12% (CSLL) da receita, que sobem para 8,8% e 13,2% sobre a parcela acima de R$ 5 milhões por ano (LC 224/2025; há divergência sobre o limite da CSLL e ações judiciais em curso). IRPJ de 15% mais adicional de 10% sobre a base acima de R$ 240 mil por ano; CSLL de 9%. Alíquota efetiva da empresa aplicada à receita do projeto, sem IBS/CBS por fora.</li>
         <li><b>IRPJ e CSLL no Real:</b> 15% + 9% sobre o lucro, mais adicional de 10% sobre o lucro anual acima de R$ 240 mil, estimado pela margem do projeto aplicada ao faturamento. Prejuízo não gera imposto nem crédito no modelo.</li>
-        <li><b>Simples Nacional:</b> o DAS já inclui IRPJ, CSLL e o INSS patronal (Anexos I e II). Alíquota efetiva pela tabela vigente da LC 123 (até R$ 3,6 milhões). Em 2027–2028 a CBS fica com 13,85% do DAS no Anexo II (15,33% no I) e o IBS com 0,15% (0,17%), conferido com o PGDAS de teste; de 2029 em diante, o IBS assume 10% a 100% da fatia do ICMS (estimativa). No híbrido, IBS/CBS por fora sobre o preço do produto e essas fatias saem do DAS. A opção é por semestre: para janeiro a junho de 2027 o prazo terminou em 30/10/2026; para julho a dezembro, a opção é em março de 2027 (CGSN). Em 2027 o simulador usa a opção informada no 1º semestre e compara Simples puro e híbrido só no 2º; o valor do ano é a média dos dois semestres, com projetos distribuídos igualmente.</li>
+        <li><b>Simples Nacional:</b> o DAS já inclui IRPJ, CSLL e o INSS patronal (Anexos I e II). Alíquota efetiva pela tabela vigente da LC 123 (até R$ 3,6 milhões). Em 2027–2028 a CBS fica com 13,85% do DAS no Anexo II (15,33% no I) e o IBS com 0,15% (0,17%), conferido com o PGDAS de teste; de 2029 em diante, o IBS assume 10% a 100% da fatia do ICMS (estimativa). No híbrido, IBS/CBS por fora sobre o preço do produto e essas fatias saem do DAS. A opção é por semestre: para janeiro a junho de 2027 a opção terminou em 30/10/2026 e o cancelamento foi possível de 3/11 a 20/12/2026 (Resolução CGSN nº 194/2026); para julho a dezembro, a opção é de 1º a 31 de março de 2027, cancelável até 31 de maio, e continua nos semestres seguintes salvo renúncia (CGSN). Em 2027 o simulador usa a opção informada no 1º semestre e compara Simples puro e híbrido só no 2º; o valor do ano é a média dos dois semestres, com projetos distribuídos igualmente.</li>
         <li><b>Regime regular, IBS/CBS:</b> 2026 é ano de teste (CBS de 0,9% e IBS de 0,1%, compensáveis com PIS/Cofins). Em 2027, CBS de 10,4% (referência de 10,5% fixada pela Resolução do Senado nº 61/2026, menos 0,1 ponto pelo art. 347 da LC 214) e IBS de 0,05% estadual + 0,05% municipal (art. 344). Em 2028, o IBS segue em 0,05% + 0,05% e a CBS é projetada. De 2029 a 2032, ICMS a 90%, 80%, 70% e 60% e IBS a 10%, 20%, 30% e 40% da alíquota cheia projetada; ICMS extinto em 2033. Essa proporção é uma simplificação: a lei fixa as alíquotas do IBS desses anos pela receita a preservar (LC 214, arts. 361 a 364). A estimativa de 26,5% (8,8% + 17,7%) é de 2024 e só aparece no cenário de comparação histórica.</li>
         <li><b>Compras:</b> o fornecedor do regime regular mantém o preço sem tributos. O Presumido credita o ICMS; o Real, ICMS e PIS/Cofins; a partir de 2027 os dois creditam todo o IBS/CBS. O Simples puro não credita; o híbrido credita o IBS/CBS.</li>
         <li><b>Cliente PJ:</b> empresa do regime regular (ou do Simples híbrido) que compra para uso na própria atividade e pode aproveitar o crédito pelas regras da LC 214. Só esses clientes devem entrar em Vendas para empresas: cliente do Simples puro, MEI e compra para uso pessoal entram como PF. Por hipótese, o cliente não credita ICMS. De fornecedor no Simples puro, credita só o IBS/CBS que está no DAS (LC 214, art. 47, §9º).</li>
@@ -960,7 +960,7 @@ const ENGINE = (() => {
         }
       }
       const bl = x => ({ lucro: w * x.pj.lucro + (1 - w) * x.pf.lucro, margem: w * x.pj.margem + (1 - w) * x.pf.margem, custo: w * x.pj.custo + (1 - w) * x.pf.custo });
-      // 2027: o 1º semestre segue a opção já feita (prazo encerrado em 30/10/2026); só o 2º semestre muda entre os caminhos.
+      // 2027: o 1º semestre segue a opção já feita (opção até 30/10/2026, cancelamento até 20/12/2026); só o 2º semestre muda entre os caminhos.
       let snAno = sn, hbAno = hb, s1 = null;
       if (t === 2027 && hb) {
         s1 = inp.hbS1 === 'sim' ? 'hb' : 'sn';
@@ -1026,7 +1026,7 @@ const ENGINE = (() => {
     const L = [];
     const add = o => L.push({ ganho: null, pontual: null, emJogo: null, credCliente: null, passos: [], ...o });
 
-    // 1. Regime. No Simples, 2027 tem o 1º semestre definido; a decisão aberta é a do 2º semestre (opção em março de 2027).
+    // 1. Regime. No Simples, 2027 tem o 1º semestre definido; a decisão aberta é a do 2º semestre (opção de 1º a 31 de março de 2027).
     const muda = rec !== atualId, noSimples = inp.atual === 'simples', semestral = noSimples && (rec === 'hb' || rec === 'sn');
     const c28 = sim.comp[2], hb28 = c28.op.find(o => o.id === 'hb'), sn28 = c28.op.find(o => o.id === 'sn');
     const dif28 = hb28 && sn28 ? (hb28.lucro - sn28.lucro) * N : null;
@@ -1040,13 +1040,13 @@ const ENGINE = (() => {
       ganho: muda ? Math.max(0, (best.lucro - at27.lucro) * N) : 0, periodo: semestral && muda ? 's2' : null,
       porque: `Com ${inp.mix}% das vendas para empresas que aproveitam o crédito, o lucro líquido médio por projeto em 2027 é ${R(best.lucro)} no ${NOMES[rec]}` +
         (muda ? `, contra ${R(at27.lucro)} no ${NOMES[atualId]}.` : ', o melhor entre os caminhos comparados.') +
-        (semestral ? ` O 1º semestre de 2027 já está definido (prazo de opção encerrado em 30/10/2026; a empresa ${txtS1}), então a comparação vale só para julho a dezembro, com opção em março de 2027.` +
+        (semestral ? ` O 1º semestre de 2027 já está definido: a opção terminou em 30/10/2026 e o cancelamento vai só até 20/12/2026 (Resolução CGSN nº 194/2026); a empresa ${txtS1}. Por isso a comparação vale só para julho a dezembro, com opção de 1º a 31 de março de 2027.` +
           (dif28 != null && Math.abs(dif28) >= 1 ? ` Em 2028, com opção nos dois semestres, o híbrido ${dif28 > 0 ? 'renderia' : 'perderia'} cerca de ${R(Math.abs(dif28))} por ano contra o Simples puro (projeção).` : '') : '') +
         (noSimples && !semestral ? ' Sair do Simples para valer em 2027 depende de comunicar a exclusão no prazo de janeiro.' : '') +
         (best33.id !== rec ? ` Em 2033 o melhor passa a ser o ${NOMES[best33.id]}: a escolha precisa ser revista todo ano.` : ''),
       passos: !muda ? ['Revisar a decisão a cada semestre com o simulador', 'Acompanhar o faturamento e a parte das vendas para empresas que aproveitam crédito']
-        : rec === 'hb' ? ['Fazer a opção pelo regime regular do IBS e da CBS para julho a dezembro de 2027 no prazo do CGSN (março de 2027), confirmando com o contador', 'Ajustar a NF-e (IBS/CBS destacados) e a tabela de preços', 'Rever o caixa: IBS/CBS por fora e créditos nas compras']
-        : rec === 'sn' ? ['Não renovar a opção pelo híbrido para julho a dezembro de 2027 (prazo em março de 2027), confirmando com o contador', 'Voltar a tabela de preços ao Simples puro']
+        : rec === 'hb' ? ['Fazer a opção pelo regime regular do IBS e da CBS para julho a dezembro de 2027 entre 1º e 31 de março de 2027 (CGSN), confirmando com o contador; ela pode ser cancelada até 31 de maio e depois continua nos semestres seguintes, salvo renúncia', 'Ajustar a NF-e (IBS/CBS destacados) e a tabela de preços', 'Rever o caixa: IBS/CBS por fora e créditos nas compras']
+        : rec === 'sn' ? ['Renunciar à opção pelo híbrido para julho a dezembro de 2027 no prazo do CGSN, confirmando com o contador: sem renúncia, a opção continua', 'Voltar a tabela de preços ao Simples puro']
         : [noSimples ? 'Confirmar com o contador o prazo de janeiro para a saída do Simples valer em 2027' : 'Planejar a mudança com o contador: a escolha do regime vale para o ano todo', 'Preparar folha (INSS patronal fora do DAS), escrituração e emissão de notas', 'Rever preços e contratos para o novo regime'] });
 
     // 2. Canal e preço
@@ -1549,8 +1549,9 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
   function prazoHibrido() {
     const d = new Date(), h = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     return {
-      s1: h > '2026-10-30' ? 'encerrado em 30/10/2026' : 'aberto até 30/10/2026',
-      s2: h < '2027-03-01' ? 'em março de 2027 (ainda não aberta)' : h <= '2027-03-31' ? 'aberta em março de 2027' : 'encerrada em março de 2027',
+      s1: h <= '2026-10-30' ? 'opção aberta até 30/10/2026' : h <= '2026-12-20' ? 'opção encerrada em 30/10/2026; quem optou pode cancelar até 20/12/2026' : 'opção encerrada em 30/10/2026; cancelamento encerrado em 20/12/2026',
+      s1curto: h <= '2026-12-20' ? 'opção encerrada em 30/10/2026, cancelamento só até 20/12/2026' : 'opção encerrada em 30/10/2026',
+      s2: h < '2027-03-01' ? 'de 1º a 31 de março de 2027 (ainda não aberta)' : h <= '2027-03-31' ? 'aberta até 31 de março de 2027' : 'encerrada em 31 de março de 2027',
     };
   }
   const linhasBase = L => L('Base de cálculo do IBS/CBS (art. 12)', x => x.trib ? brl(x.trib.vBC) : '—', 'sub') +
@@ -1575,7 +1576,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     $('tab-aliq').innerHTML = '<thead><tr><th>Ano</th><th>CBS</th><th>IBS</th><th>Situação</th></tr></thead><tbody>' +
       ANOS.map(t => { const r = regrasAno(t); return `<tr><td>${t}</td><td>${pp(r.cbs, 1)}</td><td>${pp(rhe(r.ibsUf + r.ibsMun, 4), 1)}</td><td class="txt">${STATUS_ET(r.status)}</td></tr>`; }).join('') + '</tbody>';
     const pz = prazoHibrido();
-    $('prazo-info').innerHTML = `<span><b>Jan–jun/2027:</b> prazo ${pz.s1}. Informe a opção que a empresa fez.</span><span><b>Jul–dez/2027:</b> opção ${pz.s2}. O simulador compara Simples puro e híbrido para esse semestre.</span><span>Prazos do CGSN (notícia da Receita Federal, ago/2026). Confirme com o contador.</span>`;
+    $('prazo-info').innerHTML = `<span><b>Jan–jun/2027:</b> ${pz.s1}. Informe a situação da empresa.</span><span><b>Jul–dez/2027:</b> opção ${pz.s2}, cancelável até 31/05/2027. Quem optou pelo híbrido continua nele nos semestres seguintes, salvo renúncia. O simulador compara Simples puro e híbrido para esse semestre.</span><span>Prazos da Resolução CGSN nº 194/2026 e das notícias da Receita Federal de ago e set/2026. Confirme com o contador.</span>`;
     const web = est.webinar;
     $('faixa').classList.toggle('off', !web);
     $('faixa-txt').innerHTML = web
@@ -1636,7 +1637,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       : `Na venda PF, o melhor é o <b>${esc(NOME[bestPF.id])}</b>; na venda PJ, o <b>${esc(NOME[bestPJ.id])}</b>. O mix de vendas decide.`);
     if (sim.sn.fora) frases.push('Com faturamento acima de R$ 3,6 milhões, o Simples fica fora da comparação.');
     else if (c.t === 2026) frases.push('O híbrido entra na comparação a partir de 2027.');
-    else if (c.t === 2027) frases.push(`No Simples, 2027 tem dois semestres: de janeiro a junho vale a opção já feita (${esc(s1Txt())}; prazo encerrado em 30/10/2026); de julho a dezembro, a escolha entre Simples puro e híbrido ainda está aberta (opção em março de 2027). As colunas do Simples mostram a média do ano.`);
+    else if (c.t === 2027) frases.push(`No Simples, 2027 tem dois semestres: de janeiro a junho vale a opção já feita (${esc(s1Txt())}; ${prazoHibrido().s1curto}); de julho a dezembro, a escolha entre Simples puro e híbrido ainda está aberta (opção de 1º a 31 de março de 2027). As colunas do Simples mostram a média do ano.`);
     { const st = regrasAno(c.t).status; if (st !== 'legal') frases.push(STATUS_FRASE(st, c.t)); }
     if (merc) frases.push(`Todos os regimes partem do mesmo contrato de ${brl(sim.V)}, preço que você pratica hoje no ${esc(NOME[est.atual])}.`);
     $('resumo').innerHTML = frases.map(f => `<p>${f}</p>`).join('');
@@ -1756,7 +1757,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
       $('big').textContent = hbMelhor ? 'Híbrido' : 'Simples puro';
       $('big').style.color = hbMelhor ? 'var(--hb)' : 'var(--sn)';
       $('big-sub').textContent = (a.t === 2027 ? 'Média de 2027 · ' : '') + (merc ? `Lucro líquido pelo mix: ${brl0(a.bSN.lucro)} no Simples puro e ${brl0(a.bHB.lucro)} no híbrido` : `Custo médio do cliente: ${brl0(a.bSN.custo)} no Simples puro e ${brl0(a.bHB.custo)} no híbrido`);
-      if (a.t === 2027) frases.push(`<b>2027 por semestre.</b> Janeiro a junho: ${a.s1 === 'hb' ? 'híbrido' : 'Simples puro'}, conforme a opção informada (prazo encerrado em 30/10/2026). Julho a dezembro: a opção é em março de 2027. A comparação abaixo, por projeto, vale para esse semestre; os valores do ano são a média dos dois.`);
+      if (a.t === 2027) frases.push(`<b>2027 por semestre.</b> Janeiro a junho: ${a.s1 === 'hb' ? 'híbrido' : 'Simples puro'}, conforme a opção informada (${prazoHibrido().s1curto}). Julho a dezembro: a opção é de 1º a 31 de março de 2027. A comparação abaixo, por projeto, vale para esse semestre; os valores do ano são a média dos dois.`);
       const v = a.vir;
       if (v.tipo === 'acima') frases.push(`<b>Ponto de virada em ${a.t}: o híbrido compensa quando mais de ${pct(v.w, 0)} do faturamento vem de clientes PJ.</b>`);
       else if (v.tipo === 'abaixo') frases.push(`<b>Ponto de virada em ${a.t}: o híbrido compensa quando menos de ${pct(v.w, 0)} do faturamento vem de clientes PJ.</b>`);
@@ -1833,7 +1834,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     $('ck-jogo').textContent = ck.emJogo > 0 ? brl0(ck.emJogo) : nAm;
     $('ck-sub').textContent = `Os quatro números não se somam: medem coisas diferentes. Cada valor das alavancas é arredondado para reais inteiros, e cada total soma os valores exibidos. ${plu(ck.cont.verde, 'verde', 'verdes')} · ${plu(ck.cont.amarelo, 'amarela', 'amarelas')} · ${plu(ck.cont.vermelho, 'vermelha', 'vermelhas')}.`;
     $('ck-resumo').innerHTML = [
-      `Caminho recomendado para ${ck.semestral ? 'julho a dezembro de 2027' : '2027'}: <b>${esc(nomeRec)}</b>${ck.muda ? ` (hoje: ${esc(nomeAtual)})` : ', o regime atual'}.${ck.semestral ? ` No Simples, a decisão aberta é a de julho a dezembro (opção em março de 2027); janeiro a junho segue a opção já feita (${esc(s1Txt())}).` : ''}${ck.best33.id !== ck.rec ? ` Em 2033 o melhor passa a ser o <b>${esc(ck.NOMES[ck.best33.id])}</b>.` : ''}`,
+      `Caminho recomendado para ${ck.semestral ? 'julho a dezembro de 2027' : '2027'}: <b>${esc(nomeRec)}</b>${ck.muda ? ` (hoje: ${esc(nomeAtual)})` : ', o regime atual'}.${ck.semestral ? ` No Simples, a decisão aberta é a de julho a dezembro (opção de 1º a 31 de março de 2027); janeiro a junho segue a opção já feita (${esc(s1Txt())}; ${prazoHibrido().s1curto}).` : ''}${ck.best33.id !== ck.rec ? ` Em 2033 o melhor passa a ser o <b>${esc(ck.NOMES[ck.best33.id])}</b>.` : ''}`,
       `Base: ${ck.N.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} projetos por ano (faturamento dividido pelo contrato típico de ${brl(V)}), com ${est.mix}% das vendas para empresas que aproveitam o crédito.`,
       antiga ? '<b>Atenção:</b> premissas da estimativa antiga de 2024 (8,8% + 17,7%), só para comparação; em 2027 elas não são as alíquotas legais.'
         : `Alíquotas: em 2027, CBS de ${pp(ck.r27.cbs, 1)} e IBS de ${pp(ibs27, 1)}, legais; em 2033, ${pp(tot33, 1)}, projeção do modelo e não alíquota oficial.`,
@@ -1859,7 +1860,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
     t.push(`Crédito do cliente PJ: ${ck.credCliente > 0 ? `${brl0(ck.credCliente)} por ano` : '—'} (fica com o cliente se o preço for igual para PF e PJ; não é lucro da empresa)`);
     t.push(`Em jogo, com parecer: ${ck.emJogo > 0 ? `${brl0(ck.emJogo)} por ano` : 'a quantificar'} · ${nAm}`);
     t.push('Valores arredondados para reais inteiros; cada total soma os valores mostrados nas recomendações.');
-    t.push(`Caminho recomendado para ${ck.semestral ? 'julho a dezembro de 2027' : '2027'}: ${nomeRec}${ck.semestral ? ' (decisão de julho a dezembro, opção em março de 2027)' : ''}${ck.best33.id !== ck.rec ? ` · em 2033: ${ck.NOMES[ck.best33.id]}` : ''}`);
+    t.push(`Caminho recomendado para ${ck.semestral ? 'julho a dezembro de 2027' : '2027'}: ${nomeRec}${ck.semestral ? ` (decisão de julho a dezembro, opção de 1º a 31 de março de 2027; janeiro a junho: ${prazoHibrido().s1curto})` : ''}${ck.best33.id !== ck.rec ? ` · em 2033: ${ck.NOMES[ck.best33.id]}` : ''}`);
     t.push('', 'RECOMENDAÇÕES');
     ck.ap.forEach((x, n) => {
       t.push(`${n + 1}. [${SEMTXT[x.sem]}] ${x.titulo} · ${valorAlav(x)}`);
@@ -1885,7 +1886,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
 
 Contexto legal (dezembro de 2026; confirme o que for usar):
 - Reforma do consumo (LC 214/2025): CBS e IBS substituem PIS/Cofins (2027), ICMS e ISS (transição de 2029 a 2032, IBS pleno em 2033). Crédito amplo: gera crédito o que é usado na atividade, exceto uso e consumo pessoal. Alíquotas legais: 2026 é ano de teste (CBS 0,9% + IBS 0,1%, compensáveis). Em 2027, CBS de referência fixada em 10,5% pela Resolução do Senado nº 61/2026, aplicada com redução de 0,1 ponto (10,4%, LC 214, art. 347), e IBS de 0,05% estadual + 0,05% municipal (art. 344). De 2028 em diante as alíquotas de referência ainda não foram fixadas: todo número é projeção, e o simulador usa a premissa indicada nos dados abaixo. A estimativa de 26,5% (CBS 8,8% + IBS 17,7%) é de 2024 e não é alíquota oficial: não a apresente como atual.
-- Simples Nacional (LC 123): a partir de 2027 a empresa pode recolher IBS e CBS por fora (híbrido). A opção é por semestre: para janeiro a junho de 2027 o prazo terminou em 30/10/2026; para julho a dezembro, a opção é em março de 2027 (CGSN). Não recomende o híbrido para o ano todo de 2027. No Simples puro, o comprador do regime regular só credita o IBS/CBS que está no DAS (LC 214, art. 47, §9º). Nos Anexos I e II, o DAS inclui IRPJ, CSLL e o INSS patronal com RAT.
+- Simples Nacional (LC 123): a partir de 2027 a empresa pode recolher IBS e CBS por fora (híbrido). A opção é por semestre: para janeiro a junho de 2027 a opção terminou em 30/10/2026 e o cancelamento foi possível de 3/11 a 20/12/2026 (Resolução CGSN nº 194/2026); para julho a dezembro, a opção é de 1º a 31 de março de 2027, cancelável até 31 de maio, e continua nos semestres seguintes salvo renúncia (CGSN). Não recomende o híbrido para o ano todo de 2027. No Simples puro, o comprador do regime regular só credita o IBS/CBS que está no DAS (LC 214, art. 47, §9º). Nos Anexos I e II, o DAS inclui IRPJ, CSLL e o INSS patronal com RAT.
 - Lucro Presumido: presunção de 8% (IRPJ) e 12% (CSLL) na venda de mercadorias e produtos, com acréscimo de 10% sobre a receita acima de R$ 5 milhões por ano (LC 224/2025, com divergências e ações judiciais). IRPJ de 15% mais adicional de 10% sobre a base acima de R$ 240 mil por ano; CSLL de 9%. Despesas não reduzem esse imposto.
 - Lucro Real: IRPJ de 15% mais adicional de 10% sobre o lucro acima de R$ 240 mil por ano; CSLL de 9%. Despesas necessárias, depreciação e manutenção reduzem o imposto. A depreciação de bens móveis pode ser acelerada pelo número de turnos (1,5 vez com dois turnos de 8 horas, 2 vezes com três). Gasto que aumenta a vida útil do bem em mais de um ano é capitalizado. Veículos só são dedutíveis se ligados à produção ou à venda.
 - Lucros e dividendos (Lei 15.270/2025): retenção de 10% sobre o total pago no mês acima de R$ 50 mil, da mesma empresa ao mesmo sócio; IR mínimo para rendas acima de R$ 600 mil por ano.
@@ -2234,6 +2235,7 @@ Como responder:
     lc214: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm',
     res61: 'https://legis.senado.leg.br/norma/44612226/publicacao/44616287',
     cgsn: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo',
+    prazos: 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade',
     entenda: 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda/entenda-a-reforma-tributaria-do-consumo',
     faz24: 'https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/apresentacoes/2024/abril/2024-04-24_Regulamentacao-da-Reforma-Tributaria.pdf',
   };
@@ -2251,7 +2253,8 @@ Como responder:
     ['Estimativa antiga', 'CBS 8,8% + IBS 17,7% = 26,5%', 'antiga', `${lk('faz24', 'Ministério da Fazenda, abril de 2024')}. Só no cenário de comparação histórica; não é alíquota oficial.`, 'abr/2024'],
     ['Partilha do DAS', 'Anexo II: CBS 13,85% e IBS 0,15% · Anexo I: 15,33% e 0,17%', 'legal', 'LC 123/2006, Anexos, com a redação da LC 214/2025; conferida com o PGDAS de teste da Receita.', '2027 e 2028'],
     ['Partilha do DAS', 'IBS assume 10% a 100% da fatia do ICMS', 'estimativa', 'Modelo.', '2029 a 2033'],
-    ['Opção pelo Simples híbrido', 'Por semestre. Jan–jun/2027: prazo até 30/10/2026. Jul–dez/2027: março de 2027', 'conferir', `${lk('cgsn', 'CGSN, notícia da Receita Federal (ago/2026)')}. Regra geral da LC 123, art. 13, §§10 e 11, com a redação da LC 214: opção irretratável por semestre, nos meses de setembro e abril anteriores.`, '2027'],
+    ['Opção pelo Simples híbrido, jan–jun/2027', 'Opção de 1º/09 a 30/10/2026; cancelamento de 3/11 a 20/12/2026', 'legal', `Resolução CGSN nº 194/2026 (DOU de 28/09/2026), resumida pela ${lk('prazos', 'Receita Federal em 29/09/2026')}. A LC 123 (art. 13, §§10 e 11, com a redação da LC 214) prevê a opção por semestre; as datas de 2027 são do CGSN.`, '1º semestre de 2027'],
+    ['Opção pelo Simples híbrido, jul–dez/2027', 'Opção de 1º a 31/03/2027, cancelável até 31/05/2027; continua nos semestres seguintes, salvo renúncia', 'legal', `Resoluções CGSN nº 190 e 191/2026, resumidas pela ${lk('cgsn', 'Receita Federal em 11/08/2026')}.`, '2º semestre de 2027'],
   ];
   $('tab-premissas').innerHTML = '<thead><tr><th>Premissa</th><th>Valor</th><th>Situação</th><th>Fonte</th><th>Vigência</th></tr></thead><tbody>' +
     PREM.map(([a, v, st, f, vg]) => `<tr><td>${esc(a)}</td><td class="num">${esc(v)}</td><td>${STATUS_ET(st)}</td><td>${f}</td><td>${esc(vg)}</td></tr>`).join('') + '</tbody>';
