@@ -1338,14 +1338,35 @@ const ENGINE = (() => {
 // CONSULTA START
 const CONSULTA = (() => {
   const vale = (ini, fim, data) => ini <= data && data <= fim;
+  // Vínculos de NCM agrupados por classificação, cada um com as suas exceções (montado uma vez por base).
+  const indices = new WeakMap();
+  function ncmPorClasse(D) {
+    let ix = indices.get(D);
+    if (!ix) {
+      const exc = new Map();
+      for (const [nid, ncm, ini, fim] of D.ncmExc) { if (!exc.has(nid)) exc.set(nid, []); exc.get(nid).push({ ncm, ini, fim }); }
+      ix = new Map();
+      for (const [id, pref, cl, ini, fim] of D.ncmApl) { if (!ix.has(cl)) ix.set(cl, []); ix.get(cl).push({ pref, ini, fim, exc: exc.get(id) || [] }); }
+      indices.set(D, ix);
+    }
+    return ix;
+  }
+  // Mesma regra da Calculadora da Receita (NcmAplicavelService.criticar). O anexo é gravado como um vínculo
+  // genérico repetido, uma cópia por exceção (ex.: item 14 do Anexo VII = 15 linhas "07", cada uma com uma
+  // exceção), e a exceção vale para a classificação inteira, não só para a linha em que está.
+  // A: algum vínculo vigente cobre o NCM. E: alguma exceção vigente cobre o NCM, num vínculo que cobre o NCM.
+  // S: algum vínculo vigente cobre o NCM e não tem exceção (ou tem alguma fora de vigência, como no LEFT JOIN
+  // da Receita). Aceita quando A e (não E ou S).
+  function ncmNaClasse(linhas, cod, data) {
+    const cobrem = linhas.filter(l => cod.startsWith(l.pref));
+    if (!cobrem.some(l => vale(l.ini, l.fim, data))) return false;
+    if (!cobrem.some(l => l.exc.some(e => cod.startsWith(e.ncm) && vale(e.ini, e.fim, data)))) return true;
+    return cobrem.some(l => vale(l.ini, l.fim, data) && (!l.exc.length || l.exc.some(e => !vale(e.ini, e.fim, data))));
+  }
   function classesDoCodigo(D, tipo, cod, data) {
     const ids = new Set();
     if (tipo === 'ncm') {
-      for (const [id, pref, cl, ini, fim] of D.ncmApl) {
-        if (!cod.startsWith(pref) || !vale(ini, fim, data)) continue;
-        if (D.ncmExc.some(([nid, ncm, i2, f2]) => nid === id && cod.startsWith(ncm) && vale(i2, f2, data))) continue;
-        ids.add(cl);
-      }
+      for (const [cl, linhas] of ncmPorClasse(D)) if (ncmNaClasse(linhas, cod, data)) ids.add(cl);
     } else {
       for (const [pref, cl, ini, fim] of D.nbsApl) if (cod.startsWith(pref) && vale(ini, fim, data)) ids.add(cl);
     }

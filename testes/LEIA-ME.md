@@ -17,3 +17,19 @@ node testes/teste-tela.js http://127.0.0.1:8765/simulador-tributario-moveleiro.h
 ```
 
 O segundo usa o Playwright e confere a interface: erros de script, três larguras de tela, modo webinar, cenários de alíquota, semestres, totais e disponibilidade do assistente.
+
+## Consulta NCM/NBS
+
+A aba Consulta usa `dados/classificacao.json`, exportado da base da Calculadora da Receita sem alteração. O vínculo entre NCM e classificação segue a regra do `NcmAplicavelService` da Receita: o anexo é gravado como um vínculo genérico repetido, uma cópia por exceção (o item 14 do Anexo VII, por exemplo, vira 15 linhas `07` e 12 linhas `08`, cada uma com uma exceção), e **a exceção vale para a classificação inteira**, não só para a linha em que está. Ler cada linha isoladamente faz a soma das cópias cobrir o capítulo todo, que era o erro corrigido em 200034, 200003 e 200004.
+
+```bash
+node testes/teste-consulta.js simulador-tributario-moveleiro.html
+```
+
+Roda sem a API: 21 pares NCM × classificação com o veredito já obtido na Calculadora oficial, nos três anos da tela.
+
+```bash
+node testes/conferir-consulta-api.js simulador-tributario-moveleiro.html http://127.0.0.1:8080 2027-03-15
+```
+
+Precisa da Calculadora oficial rodando localmente no perfil `offline` (repositório `ReceitaFederal/calculadora-rtc-regime-regular`, Java 25). Testa todos os NCM e NBS cobertos por alguma lista de classificação, onde a página e a Receita podem divergir, mais uma amostra de códigos fora das listas. Sai com código 1 se houver divergência. Em datas de 2026 o endpoint de regime geral responde REG-036 e o resultado fica inconclusivo.
