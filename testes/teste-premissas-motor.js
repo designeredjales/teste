@@ -5,7 +5,7 @@ const ini = html.indexOf('// ENGINE START'), fim = html.indexOf('// ENGINE END')
 const E = new Function(html.slice(ini, fim) + '\nreturn ENGINE;')();
 const PADRAO = { atual: 'simples', anexo: 'II', rbt: 2400000, tipo: 'movel', icms: 18, enc: 20, mix: 70, ins: 30000, mo: 16000, outros: 4000, rt: 8, fix: 12, m: 12,
   icmsF: 18, pcF: 9.25, cenario: 'atual', cbsProj: 10.5, ibsUf: 8.85, ibsMun: 8.85, hbS1: 'nao', lente: 'mercado', ano: 2027,
-  qEmpresa: 'x', qUf: 'SP', qResp: '', qClin: 10, qAcess: 0, qFornSN: 20, qCarteira: 150000, qMaq: 120000, qRetirada: 30000,
+  qEmpresa: 'x', qUf: 'SP', qResp: '', qClin: 10, qAcess: 0, qFornSN: 20, qCarteira: 150000, qMaq: 120000, qEstoque: 90000, qRetirada: 30000,
   qCprb: 'naosei', qImovel: 'socio', qSeparar: 'nao', qFolha: 36000, qRat: '3', qFap: 1, qDespPJ: 15000, qMontagem: 'mei', qPejot: 'avaliando',
   qVeicOp: 3, qGastoFrota: 6000, qVeicSocio: 2, qBens: 800000, qEntrega: 'propria', qFrete: 0, qTurnos: '1', qMontAut: 'sim' };
 let ok = 0, falhas = [];
@@ -45,6 +45,12 @@ for (const v of [PADRAO, { ...PADRAO, atual: 'presumido', mix: 40 }, { ...PADRAO
   t(`total anual = soma exibida (${v.atual}, mix ${v.mix})`, ck.total === somaG && ck.ap.every(x => x.ganho == null || Number.isInteger(x.ganho)));
   t(`regime 2027 sem "híbrido em 2027" para o ano todo (${v.atual}, S1 ${v.hbS1})`, !/híbrido em 2027/.test(ck.ap.find(x => x.id === 'regime').titulo));
 }
+// Crédito presumido do estoque (LC 214, art. 381): só para quem estava no Presumido e segue no regime regular
+{ const e = v => E.checkup({ ...PADRAO, ...v }), a = e({ atual: 'presumido', rbt: 6000000, mix: 40 }), b = e({ atual: 'presumido', mix: 40 }), y = b.ap.find(o => o.id === 'estoque'), x = a.ap.find(o => o.id === 'estoque');
+  t('estoque: 9,25% no Presumido', (a.rec === 'presumido' || a.rec === 'real') && x && x.pontual === 8325 && /31\/12\/2026/.test(x.porque) && /30\/06\/2027/.test(x.porque));
+  t('estoque: com recomendação de Simples, avisa e fica fora do total', (b.rec === 'sn' || b.rec === 'hb') && y.pontual === null && /8\.325 se continuar no Presumido/.test(y.rotulo));
+  t('estoque: entra no total pontual', a.pontual === a.ap.filter(o => o.sem !== 'vermelho' && o.pontual > 0).reduce((s, o) => s + o.pontual, 0));
+  t('estoque: Simples e Real sem direito', ['simples', 'real'].every(r => e({ atual: r }).na.some(o => o.id === 'estoque'))); }
 // Dois estados do 1º semestre de 2027 no Simples: recomendações, prazos, valores e máquinas coerentes
 const reg = c => c.ap.find(x => x.id === 'regime'), maq = c => c.ap.find(x => x.id === 'maq');
 const somaP = c => c.ap.filter(x => x.sem !== 'vermelho' && x.pontual > 0).reduce((s, x) => s + x.pontual, 0);
