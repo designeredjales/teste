@@ -33,21 +33,3 @@ node testes/conferir-consulta-api.js simulador-tributario-moveleiro.html http://
 ```
 
 Precisa da Calculadora oficial rodando localmente no perfil `offline` (repositório `ReceitaFederal/calculadora-rtc-regime-regular`, Java 25). Testa todos os NCM e NBS cobertos por alguma lista de classificação, onde a página e a Receita podem divergir, mais uma amostra de códigos fora das listas. Sai com código 1 se houver divergência. Em datas de 2026 o endpoint de regime geral responde REG-036 e o resultado fica inconclusivo.
-
-## Conselho Tributário Moveleiro
-
-`conselho-tributario-moveleiro.html` é um app separado, para reunião com cliente. Não usa rede nem IA: as contas rodam na página. Os números ficam no navegador e no arquivo JSON que a pessoa salva.
-
-```bash
-node testes/teste-conselho-motor.js conselho-tributario-moveleiro.html simulador-tributario-moveleiro.html
-```
-
-Confere 72 contas: casos feitos à mão (ICMS, PIS/Cofins, INSS, IRPJ/CSLL, IBS/CBS, estoque, sócios, compras, limites do Simples) e o cruzamento do IRPJ/CSLL e do DAS com o motor do simulador.
-
-```bash
-node testes/teste-conselho-tela.js http://127.0.0.1:8765/conselho-tributario-moveleiro.html
-```
-
-Precisa do servidor `servidor-utf8.py` ligado. Confere as nove abas em quatro larguras, claro e escuro, salvar e reabrir a reunião, arquivo adulterado, ata e avisos do Simples.
-
-As contas não confirmam que a lei não mudou. As fontes estão no fim da página.
